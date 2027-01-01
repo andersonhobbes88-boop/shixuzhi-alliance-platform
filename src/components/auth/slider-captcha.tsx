@@ -24,6 +24,7 @@ export function SliderCaptcha({
   const maxXRef = useRef(0);
   const startXRef = useRef(0);
   const dragBaseRef = useRef(0);
+  const positionRef = useRef(0);
 
   const [x, setX] = useState(0);
   const [status, setStatus] = useState<CaptchaStatus>("idle");
@@ -45,6 +46,7 @@ export function SliderCaptcha({
     if (resetSignal === undefined) return;
     setStatus("idle");
     setX(0);
+    positionRef.current = 0;
     onToken(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resetSignal]);
@@ -73,23 +75,32 @@ export function SliderCaptcha({
     e.currentTarget.setPointerCapture(e.pointerId);
     startXRef.current = e.clientX;
     dragBaseRef.current = x;
+    positionRef.current = x;
     setStatus("dragging");
   }
 
   function onPointerMove(e: React.PointerEvent<HTMLButtonElement>) {
     if (status !== "dragging") return;
     const dx = e.clientX - startXRef.current;
-    setX(Math.min(Math.max(0, dragBaseRef.current + dx), maxXRef.current));
+    const nextX = Math.min(Math.max(0, dragBaseRef.current + dx), maxXRef.current);
+    positionRef.current = nextX;
+    setX(nextX);
   }
 
   function onPointerUp() {
     if (status !== "dragging") return;
-    if (x >= maxXRef.current - 6) {
+    // pointerup may arrive in the same frame as the last pointermove. React's
+    // state closure can still contain the previous x, so use the ref that is
+    // updated synchronously during dragging.
+    const currentX = positionRef.current;
+    if (currentX >= maxXRef.current - 6) {
       setX(maxXRef.current);
+      positionRef.current = maxXRef.current;
       void complete();
     } else {
       setStatus("idle");
       setX(0);
+      positionRef.current = 0;
     }
   }
 

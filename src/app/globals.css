@@ -1840,6 +1840,43 @@ button:hover, select:hover { border-color: var(--alliance-orange); }
 .alliance-sidebar-favorite-list a:hover { background: var(--alliance-orange-faint); }
 .alliance-sidebar-favorite-list button { border: 0; background: transparent; color: var(--alliance-muted); cursor: pointer; }
 .alliance-sidebar-toggle { color: var(--alliance-warm-2) !important; }
+
+/* 侧栏和主内容各自拥有滚动上下文。侧栏底部入口固定在视口底部，
+   导航内容过长时只滚动 .alliance-sidebar-nav，避免页面下滑后留下大片空白。 */
+.alliance-market-shell,
+.alliance-workspace-shell {
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+.alliance-market-content,
+.alliance-workspace-content {
+  min-height: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.alliance-sidebar {
+  flex: 0 0 248px;
+  align-self: flex-start;
+  height: 100dvh;
+  min-height: 0;
+}
+.alliance-sidebar.is-collapsed { flex-basis: 72px; }
+.alliance-sidebar-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.alliance-sidebar-foot {
+  flex: 0 0 auto;
+}
+
+/* 桌面侧栏已经可见，顶栏汉堡按钮只在移动端承担打开抽屉的职责。 */
+.alliance-market-hall .market-top-menu { display: none; }
 .alliance-sidebar a:focus-visible,
 .alliance-sidebar button:focus-visible,
 .market-header button:focus-visible,
@@ -1860,7 +1897,7 @@ button:hover, select:hover { border-color: var(--alliance-orange); }
 
 @media (max-width: 900px) {
   .alliance-sidebar { width: 220px; min-width: 220px; }
-  .alliance-sidebar.is-collapsed { width: 64px; min-width: 64px; }
+  .alliance-sidebar.is-collapsed { width: 64px; min-width: 64px; flex-basis: 64px; }
 }
 @media (max-width: 620px) {
   .alliance-sidebar { display: none; }
@@ -1917,6 +1954,7 @@ button:hover, select:hover { border-color: var(--alliance-orange); }
 /* Mobile sidebar drawer usability */
 .alliance-sidebar-backdrop { display: none; }
 @media (max-width: 620px) {
+  .alliance-market-hall .market-top-menu { display: grid; }
   .alliance-sidebar {
     position: fixed;
     inset: 0 auto 0 0;
@@ -1924,6 +1962,7 @@ button:hover, select:hover { border-color: var(--alliance-orange); }
     display: flex !important;
     width: min(284px, 86vw) !important;
     min-width: min(284px, 86vw) !important;
+    flex-basis: min(284px, 86vw) !important;
     transform: translateX(-105%);
     box-shadow: 18px 0 48px rgba(0, 0, 0, .45);
     transition: transform .22s ease;
@@ -1941,6 +1980,7 @@ button:hover, select:hover { border-color: var(--alliance-orange); }
   .alliance-sidebar.is-collapsed {
     width: min(284px, 86vw) !important;
     min-width: min(284px, 86vw) !important;
+    flex-basis: min(284px, 86vw) !important;
   }
   .alliance-sidebar.is-mobile-open.is-collapsed .alliance-sidebar-brand span:last-child,
   .alliance-sidebar.is-mobile-open.is-collapsed .alliance-sidebar-subscribe span,

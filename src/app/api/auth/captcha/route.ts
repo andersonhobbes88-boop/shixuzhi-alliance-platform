@@ -21,5 +21,15 @@ export async function GET(request: NextRequest) {
       { status: 429 },
     );
   }
-  return NextResponse.json({ data: { token: issueCaptchaToken() } });
+  try {
+    return NextResponse.json({ data: { token: issueCaptchaToken() } });
+  } catch (error) {
+    // A missing production secret is a deployment/configuration error. Return
+    // a clear status instead of an opaque 500 so the form can explain it.
+    console.error("captcha secret is not configured", error);
+    return NextResponse.json(
+      { error: "安全验证服务尚未配置，请联系平台管理员" },
+      { status: 503 },
+    );
+  }
 }

@@ -93,5 +93,18 @@ assert.match(workspace, /评价服务者/);
 assert.match(workspace, /评价需求方/);
 assert.match(workspace, /fixed-template|固定模板/);
 assert.match(workspace, /targetMemberId/);
+const sidebar = read("src/components/alliance/alliance-sidebar.tsx");
+assert.match(sidebar, /alliance:sidebar-open-groups/);
+assert.match(sidebar, /openGroupsReady/);
+assert.match(sidebar, /aria-expanded=\{isOpen\}/);
+const slider = read("src/components/auth/slider-captcha.tsx");
+assert.match(slider, /positionRef/);
+assert.match(slider, /const currentX = positionRef\.current/);
+const captchaRoute = read("src/app/api/auth/captcha/route.ts");
+assert.match(captchaRoute, /status: 503/);
+const css = read("src/app/globals.css");
+assert.match(css, /\.alliance-sidebar-nav\s*\{[\s\S]*overflow-y: auto/);
+assert.match(css, /\.alliance-market-content,[\s\S]*\.alliance-workspace-content\s*\{[\s\S]*overflow-y: auto/);
+assert.match(css, /\.alliance-market-hall \.market-top-menu \{ display: none; \}/);
 
 console.log(`PASS production boundary audit, assignment=${assignment.id}, order=${order.orderNo}`);
