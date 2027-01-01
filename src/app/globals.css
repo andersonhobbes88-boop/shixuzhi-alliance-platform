@@ -1278,7 +1278,7 @@ img {
 @media (max-width: 900px) { .alliance-sidebar { width: 232px; min-width: 232px; }.alliance-sidebar.is-collapsed { width: 62px; min-width: 62px; }.market-main { padding-left: 24px; padding-right: 24px; }.market-hero { margin-left: -24px; margin-right: -24px; padding-left: 7vw; padding-right: 7vw; }.market-layout { grid-template-columns: 1fr; }.market-side { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .alliance-sidebar { display: none; }.alliance-market-content { width: 100%; }.market-header-inner { padding: 0 14px; gap: 13px; }.market-top-brand b { display: none; }.market-tool-search { width: 52px; margin-left: 0; overflow: hidden; padding: 0 15px; }.market-tool-search kbd, .market-tool-search:not(:has(kbd)) { font-size: 0; }.market-tool-search kbd { display: none; }.market-header-actions .market-server { display: none; }.market-main { padding: 0 14px 28px; }.market-hero { min-height: 500px; margin: 0 -14px; padding: 42px 24px 28px; background-position: 60% center; }.market-hero h1 { font-size: 42px; }.market-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }.market-stat:nth-child(3) { display: none; }.market-side { grid-template-columns: 1fr; }.market-footer { margin-left: -14px; margin-right: -14px; padding: 26px 24px 18px; }.market-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }.market-footer-grid > div:first-child { grid-column: 1 / -1; }.market-footer-bottom { align-items: flex-start; flex-direction: column; gap: 7px; } }
 .alliance-workspace-shell { min-height: 100vh; display: flex; background: #171718; }
-.alliance-workspace-content { min-width: 0; flex: 1; }
+.alliance-workspace-content { min-width: 0; flex: 1; overflow-x: hidden; }
 .alliance-workspace { min-height: 100vh; }
 .workspace-header { background: rgba(24, 22, 22, .96); border-color: #3b3635; }
 .workspace-header-inner { max-width: none; padding: 0 26px; gap: 20px; }
@@ -1299,6 +1299,14 @@ img {
 .workspace-search { border-color: #65544e; background: #f4ece8; }
 .workspace-nav { display: none; }
 @media (max-width: 620px) { .alliance-workspace-shell .alliance-sidebar { display: none; }.workspace-main { padding: 26px 14px 34px; }.workspace-header-inner { padding: 0 14px; }.workspace-title-mark { min-width: auto; }.workspace-title-mark b { display: none; }.workspace-tool-search { width: 46px; overflow: hidden; padding: 0 14px; }.workspace-tool-search kbd { display: none; }.workspace-header-actions .market-server { display: none; } }
+
+/* The game-region label is informational only. Keep it out of every workspace
+   header so the global header contains real actions only. */
+.alliance-workspace .workspace-header-actions .market-server { display: none !important; }
+.alliance-market-shell,
+.alliance-workspace-shell,
+.alliance-market-hall,
+.alliance-workspace { max-width: 100%; overflow-x: hidden; }
 
 /* 本地源码主线视觉收口。桌面保留侧栏品牌，顶栏只保留真实操作入口。 */
 .alliance-market-hall .market-header-inner { gap: 18px; }
