@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2027-01-01T19:16:27Z",
+  "projectId": "7725759640482365480",
+  "archive": "万事屋联盟平台-code-lite-source-r5-20270102.zip",
+  "archiveSha256": "9e7ba85b761a3c44dcf72a32a8223dc5407cfe25d8caf9dd961393b2e6a6e714",
+  "fileCount": 1356,
+  "compressedBytes": 16319614,
+  "note": "r4 package with current alliance visual, navigation, standalone manufacturing desk, demo fixtures and design specifications",
+  "containsCredentials": false,
+  "baseArchive": "万事屋联盟平台-code-lite-source-r4-20270102.zip",
+  "addedFiles": [
+    "docs/参考站录屏交互核对_20270102.md",
+    "docs/本地联盟演示场景.md",
+    "docs/联盟台设计系统与模块接入规范_20270102.md",
+    "local/alliance-demo-fixtures.json",
+    "local/alliance-demo-seed.mjs",
+    "local/alliance-demo-test.mjs",
+    "public/assets/alliance-emblem-generated-v1.png",
+    "public/assets/hero-atum-generated-v1.png",
+    "src/components/alliance/alliance-manufacturing-desk.tsx"
+  ]
+}

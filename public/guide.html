@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>万事屋 · 使用教程</title>
+<style>
+@import url("https://fonts.googleapis.cn/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap");
+:root{
+  --bg:#0a1626; --bg-alt:#0e1d33; --surface:#101f36; --surface-2:#132440;
+  --ink:#eee7d5; --ink-2:#8ba0bf; --ink-3:#5e7397;
+  --line:#26385a; --line-soft:#1c2b47;
+  --accent:#e3c27d; --accent-fg:#1a2438; --accent-soft:rgba(227,194,125,.14);
+  --success:#86c793; --warning:#d9b45f; --danger:#c9615a; --info:#6fc3e8;
+  --gold-hi:#f7e3ae; --gold-mid:#e3c27d; --gold-lo:#b8892f; --hud-dim:#c9b489;
+  --r-card:14px; --r-ctl:10px;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 28px rgba(0,0,0,.4);
+  --sans:"Inter","Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+  --serif:"Noto Serif SC","Songti SC",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.75;letter-spacing:-.01em}
+::selection{background:var(--accent-soft)}
+a{color:var(--accent);text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+/* 顶部阅读进度 */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold-lo),var(--gold-mid),var(--gold-hi));z-index:50;transition:width .1s linear}
+/* 头部 */
+header.top{position:sticky;top:0;z-index:40;background:rgba(10,22,38,.82);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid var(--line-soft)}
+.top-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+.top-in img{width:30px;height:30px;border-radius:8px}
+.brand{font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:.02em}
+.hud{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--hud-dim)}
+.top-tag{margin-left:auto;font-size:11px;color:var(--ink-3);border:1px solid var(--line-soft);border-radius:99px;padding:3px 12px}
+/* 布局 */
+.layout{max-width:1180px;margin:0 auto;padding:28px 20px 80px;display:grid;grid-template-columns:236px 1fr;gap:36px;align-items:start}
+/* 大纲 */
+.toc{position:sticky;top:64px;max-height:calc(100vh - 88px);overflow-y:auto}
+.toc-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--hud-dim);margin:4px 0 12px 12px}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:10px;color:var(--ink-2);font-size:13px;border:1px solid transparent;transition:.18s}
+.toc a .no{font-size:10px;color:var(--ink-3);font-variant-numeric:tabular-nums;width:18px}
+.toc a:hover{color:var(--ink);background:rgba(255,255,255,.03)}
+.toc a.on{color:var(--accent);background:var(--accent-soft);border-color:rgba(227,194,125,.25)}
+.toc a.on .no{color:var(--accent)}
+/* 章节 */
+section{scroll-margin-top:76px;margin-bottom:46px}
+.kicker{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.kicker .no{font-family:var(--serif);font-size:22px;font-weight:900;background:linear-gradient(180deg,var(--gold-hi),var(--gold-mid) 55%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker .bar{flex:0 0 26px;height:1px;background:linear-gradient(90deg,var(--gold-mid),transparent)}
+.kicker .lab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--hud-dim)}
+h2{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.01em;margin-bottom:14px}
+h3{font-size:15px;font-weight:600;color:var(--accent);margin:22px 0 10px}
+section p{color:var(--ink-2);margin-bottom:10px}
+section p strong,section li strong{color:var(--ink);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r-card);box-shadow:var(--shadow);position:relative;padding:20px 22px;margin-bottom:14px}
+.card.hair::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:inherit;background:linear-gradient(90deg,transparent 4%,var(--gold-mid) 50%,transparent 96%);opacity:.55;pointer-events:none}
+/* 步骤 */
+.steps{list-style:none;counter-reset:s}
+.steps li{position:relative;padding:0 0 16px 40px;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:9px;background:var(--accent-soft);border:1px solid rgba(227,194,125,.28);color:var(--accent);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.steps li::after{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:1px;background:var(--line-soft)}
+.steps li:last-child{padding-bottom:2px}
+.steps li:last-child::after{display:none}
+.steps b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:2px}
+.steps span{color:var(--ink-2);font-size:13px}
+/* 提示条 */
+.note{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px 14px;font-size:13px;margin:12px 0;border:1px solid}
+.note.warn{background:rgba(217,180,95,.08);border-color:rgba(217,180,95,.25);color:var(--warning)}
+.note.info{background:rgba(111,195,232,.07);border-color:rgba(111,195,232,.22);color:var(--info)}
+.note.danger{background:rgba(201,97,90,.08);border-color:rgba(201,97,90,.25);color:var(--danger)}
+.note svg{flex:0 0 16px;width:16px;height:16px;margin-top:3px}
+.note b{font-weight:600}
+/* 界面示意卡 */
+.mock{background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;margin:14px 0;box-shadow:var(--shadow)}
+.mock-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.02)}
+.mock-bar .dot{width:8px;height:8px;border-radius:99px;background:var(--line)}
+.mock-bar .t{font-size:11px;color:var(--ink-3);letter-spacing:.08em}
+.mock-body{padding:16px}
+.mock .lbl{font-size:11px;color:var(--ink-3);margin-bottom:5px;letter-spacing:.04em}
+.mock .ipt{background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:10px;padding:9px 12px;font-size:13px;color:var(--ink-3);margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:99px;font-size:12px;border:1px solid var(--line);color:var(--ink-2)}
+.chip.gold{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:600}
+.chip.ok{color:var(--success);border-color:rgba(134,199,147,.35)}
+.chip.mut{background:rgba(94,115,151,.12);color:var(--ink-3);border-style:dashed;text-decoration:line-through;text-decoration-color:rgba(94,115,151,.6)}
+.dot-am{position:relative}
+.dot-am::after{content:"";position:absolute;top:-2px;right:-2px;width:6px;height:6px;border-radius:99px;background:var(--warning)}
+/* 气泡 */
+.bubble{max-width:78%;background:var(--surface-2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:13px;color:var(--ink);margin-bottom:12px}
+.reply{max-width:92%;margin-left:auto;background:var(--accent-soft);border:1px solid rgba(227,194,125,.3);border-radius:14px 14px 4px 14px;padding:12px 14px;font-size:13px}
+.reply .row{display:flex;justify-content:space-between;gap:14px;padding:3px 0;color:var(--ink-2)}
+.reply .row b{color:var(--ink);font-weight:500}
+.reply .sum{border-top:1px dashed rgba(227,194,125,.3);margin-top:8px;padding-top:8px;color:var(--accent);font-weight:600}
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--hud-dim);text-align:left;font-weight:500;padding:8px 12px;border-bottom:1px solid var(--line)}
+td{padding:9px 12px;border-bottom:1px solid var(--line-soft);color:var(--ink-2)}
+tr:last-child td{border-bottom:none}
+td:first-child{color:var(--ink)}
+.num,.num-mono{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+/* 等级网格 */
+.lv-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.lv-grid .rh{font-size:11px;color:var(--ink-3);display:flex;align-items:center;justify-content:center}
+.lv{border-radius:9px;padding:7px 0;text-align:center;font-size:12px;font-variant-numeric:tabular-nums;position:relative}
+.lv.sel{background:var(--accent);color:var(--accent-fg);font-weight:600}
+.lv.ok{background:rgba(255,255,255,.05);color:var(--ink-2)}
+.lv.ok.am::after{content:"";position:absolute;top:4px;right:5px;width:5px;height:5px;border-radius:99px;background:var(--warning)}
+.lv.no{background:rgba(94,115,151,.1);color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(94,115,151,.55)}
+/* 状态流 */
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.flow .st{padding:5px 14px;border-radius:99px;font-size:12px;border:1px solid var(--line);color:var(--ink-2)}
+.flow .st.g{background:var(--accent-soft);border-color:rgba(227,194,125,.3);color:var(--accent);font-weight:500}
+.flow .st.gr{color:var(--success);border-color:rgba(134,199,147,.35)}
+.flow .st.rd{color:var(--danger);border-color:rgba(201,97,90,.3)}
+.flow .ar{color:var(--ink-3);font-size:12px}
+/* 等级阶梯 */
+.tier{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-soft);background:var(--surface-2);margin-bottom:8px}
+.tier .medal{font-family:var(--serif);font-weight:700;font-size:14px;width:64px;flex:0 0 64px}
+.tier .grad{flex:1;height:8px;border-radius:99px;background:linear-gradient(90deg,#a8802e,#d9b45f 50%,#a8802e);opacity:var(--o,.85)}
+.tier .disc{font-size:12px;color:var(--ink-2);width:118px;text-align:right;flex:0 0 118px}
+.tier .disc b{color:var(--accent);font-size:15px;font-family:var(--serif)}
+.tier .need{font-size:11px;color:var(--ink-3);width:190px;flex:0 0 190px;text-align:right}
+/* KOOK 卡 */
+.kook{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,rgba(227,194,125,.12),rgba(227,194,125,.04));border:1px solid rgba(227,194,125,.35);border-radius:var(--r-card);padding:18px 20px;margin-top:12px}
+.kook .ic{width:44px;height:44px;border-radius:12px;background:var(--accent);color:var(--accent-fg);display:flex;align-items:center;justify-content:center;flex:0 0 44px}
+.kook .tt{font-weight:600;font-size:15px}
+.kook .ds{font-size:12px;color:var(--ink-2)}
+.kook .go{margin-left:auto;flex:0 0 auto}
+.btn-gold{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--accent-fg);font-weight:600;font-size:13px;border-radius:99px;padding:8px 18px;border:none;cursor:pointer}
+/* hero */
+.hero{background:var(--surface);border:1px solid var(--line-soft);border-radius:18px;box-shadow:var(--shadow);position:relative;padding:38px 36px;margin-bottom:44px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(620px 240px at 18% -8%,rgba(227,194,125,.14),transparent 62%),radial-gradient(520px 260px at 96% 0%,rgba(111,195,232,.07),transparent 60%);pointer-events:none}
+.hero::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent 6%,var(--gold-mid) 50%,transparent 94%);opacity:.6}
+.hero h1{font-family:var(--serif);font-size:34px;font-weight:900;line-height:1.3;margin:8px 0 12px}
+.hero .gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold-mid) 55%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{position:relative;color:var(--ink-2);max-width:640px;font-size:14.5px}
+.hero .meta{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;position:relative}
+/* 快速路径 */
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.qc{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px}
+.qc .n{font-size:11px;color:var(--hud-dim);letter-spacing:.1em}
+.qc .t{font-weight:600;margin:3px 0 4px;font-size:14px}
+.qc .d{font-size:12px;color:var(--ink-2)}
+/* footer / backtop */
+footer{border-top:1px solid var(--line-soft);padding:26px 20px 40px;text-align:center;color:var(--ink-3);font-size:12px}
+footer a{color:var(--accent)}
+#backtop{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--accent);cursor:pointer;opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center}
+#backtop.show{opacity:1;pointer-events:auto}
+#backtop:hover{border-color:var(--accent)}
+/* 响应式 */
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:0}
+  .toc{position:sticky;top:54px;z-index:30;background:rgba(10,22,38,.92);backdrop-filter:blur(14px);max-height:none;overflow:visible;margin:0 -20px;padding:8px 14px;border-bottom:1px solid var(--line-soft)}
+  .toc-title,.toc .no{display:none}
+  .toc nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .toc nav::-webkit-scrollbar{display:none}
+  .toc a{flex:0 0 auto;padding:5px 13px;font-size:12.5px;white-space:nowrap}
+  .hero{padding:28px 22px}
+  .hero h1{font-size:26px}
+  .quick{grid-template-columns:1fr}
+  .tier .need{display:none}
+  .tier .disc{width:auto;flex:1;text-align:right}
+  .lv-grid{grid-template-columns:repeat(6,minmax(52px,1fr));font-size:11px}
+  .mock{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="top">
+  <div class="top-in">
+    <img src="/brand-logo.png" alt="万事屋" />
+    <span class="brand">万事屋</span>
+    <span class="hud">Guide · 使用教程</span>
+    <span class="top-tag">图文版 v1.0</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc">
+    <div class="toc-title">目录大纲</div>
+    <nav id="tocNav">
+      <a href="#s1"><span class="no">01</span>快速上手</a>
+      <a href="#s2"><span class="no">02</span>注册与登录</a>
+      <a href="#s3"><span class="no">03</span>装备算价</a>
+      <a href="#s4"><span class="no">04</span>P 级对照表</a>
+      <a href="#s5"><span class="no">05</span>打造申请与结算</a>
+      <a href="#s6"><span class="no">06</span>订单管理</a>
+      <a href="#s7"><span class="no">07</span>会员等级与折扣</a>
+      <a href="#s8"><span class="no">08</span>材料回收</a>
+      <a href="#s9"><span class="no">09</span>配装方案广场</a>
+      <a href="#s10"><span class="no">10</span>消息通知与联系</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <div class="hud">万事屋 · 失序之地装备工坊</div>
+      <h1><span class="gold">从注册到大神</span><br />一篇图文教程全搞定</h1>
+      <p>明码标价 · 材料成本核算 · 等级折扣 · 自动交付提醒。本教程覆盖算价、下单、支付、回收、会员晋升的全部流程，点击左侧大纲可快速定位章节。</p>
+      <div class="meta">
+        <span class="chip gold">新手必读</span>
+        <span class="chip">约 8 分钟读完</span>
+        <span class="chip">图文版 · 支持锚点定位</span>
+      </div>
+    </div>
+
+    <section id="s1">
+      <div class="kicker"><span class="no">01</span><span class="bar"></span><span class="lab">Quick Start</span></div>
+      <h2>快速上手</h2>
+      <p>一句话总结：<strong>注册（填邀请码）→ AI 录单加打造申请 → 结算 → 游戏内收货</strong>；储值消费攒等级，折扣越攒越大。</p>
+      <div class="quick">
+        <div class="qc"><div class="n">STEP 1</div><div class="t">注册会员</div><div class="d">游戏截图识别角色，填好友邀请码，铜牌起步</div></div>
+        <div class="qc"><div class="n">STEP 2</div><div class="t">选装备下单</div><div class="d">AI 录单说需求，或单件精算，加入打造申请结算</div></div>
+        <div class="qc"><div class="n">STEP 3</div><div class="t">游戏内收货</div><div class="d">下单即提醒交付人员，游戏内联系铁铁交货</div></div>
+      </div>
+      <div class="note info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div>本站价格 = <b>材料成本 + 神器成本</b>，再按你的会员等级加成定价，等级越高越便宜；所有价格相对市场参考价显示折扣率，透明无虚价。</div></div>
+    </section>
+
+    <section id="s2">
+      <div class="kicker"><span class="no">02</span><span class="bar"></span><span class="lab">Register</span></div>
+      <h2>注册与登录</h2>
+      <div class="steps">
+        <li><b>进入注册页</b><span>首页右上角点「会员登录」，切换到「注册会员」。</span></li>
+        <li><b>上传游戏截图识别角色</b><span>选择或粘贴（Ctrl/⌘ + V）游戏个人角色截图，系统自动识别角色昵称（不支持手动输入）。单个游戏角色仅可注册一个会员账号。</span></li>
+        <li><b>设置登录账号与密码</b><span>账号为中英文 / 数字（不含符号空格），密码至少 6 位，两次输入需一致。</span></li>
+        <li><b>填邀请码（选填）</b><span>填好友的推广码，注册即成为铜牌会员，好友也有邀请奖励。</span></li>
+        <li><b>安全验证并提交</b><span>勾选同意《用户注册协议》完成注册，之后用「登录账号 + 密码」登录。</span></li>
+      </div>
+      <div class="mock">
+        <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">界面示意 · 注册会员</span></div>
+        <div class="mock-body">
+          <div class="lbl">会员名（游戏截图识别）</div>
+          <div class="ipt">📷 需上传游戏图识别（不可手动输入）</div>
+          <div class="lbl">登录账号</div>
+          <div class="ipt">中英文 / 数字，至少 1 位（不含符号空格）</div>
+          <div class="lbl">密码 / 确认密码</div>
+          <div class="ipt">至少 6 位，不含空格</div>
+          <div class="lbl">邀请码（选填）</div>
+          <div class="ipt">有好友邀请码就填上吧</div>
+          <span class="chip gold">注册会员</span>
+        </div>
+      </div>
+      <div class="note warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div>管理员有专用后台入口（<b>/admin/login</b>），会员无需理会；忘记密码可联系在线管理重置，重置后首次登录需修改密码。</div></div>
+    </section>
+
+    <section id="s3">
+      <div class="kicker"><span class="no">03</span><span class="bar"></span><span class="lab">Order</span></div>
+      <h2>装备算价（AI 录单 + 单件计算）</h2>
+      <p>首页「装备算价」页提供两种下单方式：<strong>AI 录单</strong>（说人话即可）在页面上方，<strong>单件计算</strong>（精挑细选）在下方，选好都能加入打造申请。</p>
+
+      <h3>方式一：AI 录单（推荐）</h3>
+      <p>直接打字说需求，系统自动识别装备、档位、数量；只说 P 级不说具体档时，会自动匹配同档<strong>成本最低</strong>的那一档（P4~P10，最高到 T6；想买 T7 / T8 请直接说具体档位）。</p>
+      <div class="mock">
+        <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">界面示意 · AI 录单</span></div>
+        <div class="mock-body">
+          <div class="bubble">来 3 个 P7 远征甲，明天要</div>
+          <div class="reply">
+            <div class="row"><span>识别结果</span><b>远征甲 · P7 → 自动匹配 T5.2（同档最低价）</b></div>
+            <div class="row"><span>数量</span><b class="num">×3</b></div>
+            <div class="row"><span>单价 / 小计</span><b class="num">61,119 / 183,357 银币</b></div>
+            <div class="row sum"><span>加入打造申请</span><span class="chip gold">已加入 ✓</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>方式二：单件计算</h3>
+      <p>选择装备 → 等级 → 数量，立即看到单价与材料 / 神器用量明细；「最近计算」保留你的计算记录，方便回看对比。</p>
+
+      <h3>等级选择器怎么看</h3>
+      <div class="mock">
+        <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">界面示意 · 装备等级</span></div>
+        <div class="mock-body">
+          <div class="lv-grid">
+            <div class="rh"></div><div class="rh">.0</div><div class="rh">.1</div><div class="rh">.2</div><div class="rh">.3</div><div class="rh">.4</div>
+            <div class="rh">T4</div><div class="lv no">4.0</div><div class="lv ok am">4.1</div><div class="lv ok am">4.2</div><div class="lv ok am">4.3</div><div class="lv ok">4.4</div>
+            <div class="rh">T5</div><div class="lv no">5.0</div><div class="lv ok am">5.1</div><div class="lv sel">5.2</div><div class="lv ok am">5.3</div><div class="lv ok">5.4</div>
+            <div class="rh">T6</div><div class="lv no">6.0</div><div class="lv ok am">6.1</div><div class="lv ok am">6.2</div><div class="lv ok am">6.3</div><div class="lv ok">6.4</div>
+            <div class="rh">T7</div><div class="lv no">7.0</div><div class="lv ok am">7.1</div><div class="lv ok am">7.2</div><div class="lv ok am">7.3</div><div class="lv ok">7.4</div>
+            <div class="rh">T8</div><div class="lv no">8.0</div><div class="lv no">8.1</div><div class="lv no">8.2</div><div class="lv no">8.3</div><div class="lv no">8.4</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <span class="chip gold">T5.2 · 当前选中</span>
+            <span class="chip ok dot-am">琥珀点 · 可下单</span>
+            <span class="chip mut">删除线 · 不可算价</span>
+          </div>
+        </div>
+      </div>
+      <div class="note warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div><b>档位规则</b>：① 普通装备的 X.0 档只展示价格、不销售（灰色删除线）；② 采集工具（伐木斧 / 矿镐 / 石锤 / 剥皮刀 / 采棉刀）只卖 TX.0 档；③ T2 / T3 档本店不制造；④ 材料市价未维护的档位暂不可下单（如 T8 全系），补充市价后开放。</div></div>
+    </section>
+
+    <section id="s4">
+      <div class="kicker"><span class="no">04</span><span class="bar"></span><span class="lab">Cheat Sheet</span></div>
+      <h2>P 级对照表</h2>
+      <p>游戏里的「P 级」对应本站的档位组合，AI 录单识别到 P 级后会在候选档中自动挑<strong>成本最低</strong>的一档下单。收藏这张表，报单不迷路：</p>
+      <div class="card hair">
+        <table>
+          <thead><tr><th>P 级</th><th>对应档位（自动取最低价档）</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td class="num">P4</td><td class="num">T4.0</td><td>普通 .0 档仅展示价格，实际不可下单</td></tr>
+            <tr><td class="num">P5</td><td class="num">T4.1 / T5.0</td><td>自动选 T4.1</td></tr>
+            <tr><td class="num">P6</td><td class="num">T4.2 / T5.1 / T6.0</td><td>常见档</td></tr>
+            <tr><td class="num">P7</td><td class="num">T4.3 / T5.2 / T6.1</td><td>热门档</td></tr>
+            <tr><td class="num">P8</td><td class="num">T4.4 / T5.3 / T6.2</td><td>常见档</td></tr>
+            <tr><td class="num">P9</td><td class="num">T5.4 / T6.3</td><td>—</td></tr>
+            <tr><td class="num">P10</td><td class="num">T6.4</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div>自动匹配仅覆盖 <b>P4~P10（最高 T6.4）</b>；P 级 + 采集工具不会自动配档（采集工具只有 TX.0）。想买 T7 / T8 直接说档位，如「T7.2 明光甲 ×1」。</div></div>
+    </section>
+
+    <section id="s5">
+      <div class="kicker"><span class="no">05</span><span class="bar"></span><span class="lab">Checkout</span></div>
+      <h2>打造申请与结算</h2>
+      <div class="steps">
+        <li><b>加入打造申请</b><span>AI 录单与单件计算都能「加入打造申请」，可反复增删、改数量，右侧随时查看合计。</span></li>
+        <li><b>确认结算</b><span>点「去结算」弹出确认层，核对明细与合计后提交；结算方式按你的余额情况自动处理（银币 / 储值）。</span></li>
+        <li><b>下单成功</b><span>弹窗会再次给出联系交付人员的方式；交付人员同时收到新单提醒。</span></li>
+      </div>
+      <div class="mock">
+        <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">界面示意 · 打造申请结算</span></div>
+        <div class="mock-body">
+          <div class="reply">
+            <div class="row"><span>远征甲 T5.2</span><b class="num">×3 · 183,357</b></div>
+            <div class="row"><span>明光帽 T6.1</span><b class="num">×1 · 59,896</b></div>
+            <div class="row sum"><span>合计（银币）</span><b class="num">243,253</b></div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <span class="chip gold">确认下单</span><span class="chip">返回修改</span>
+          </div>
+        </div>
+      </div>
+      <div class="note danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div>若明细中含<b>材料市价未维护</b>的档位（如 T8 全系），整单会被拦截并提示「无法下单请先删除」——删除该明细后其余装备照常下单。</div></div>
+    </section>
+
+    <section id="s6">
+      <div class="kicker"><span class="no">06</span><span class="bar"></span><span class="lab">Orders</span></div>
+      <h2>订单管理</h2>
+      <p>个人中心「装备订单」查看全部订单，顶部胶囊可按状态筛选；<strong>待确认</strong>的订单可自行取消，余额即时退回。</p>
+      <div class="card hair">
+        <div class="flow">
+          <span class="st g">待确认</span><span class="ar">→</span>
+          <span class="st">等待交付</span><span class="ar">→</span>
+          <span class="st gr">已完成</span>
+          <span class="ar" style="margin-left:10px">｜</span>
+          <span class="st rd">已取消（仅待确认可取消）</span>
+        </div>
+      </div>
+      <div class="note info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div>取消订单后，已扣的储值会<b>自动原路退回余额</b>，页面上的余额与统计同步刷新，无需手动操作。</div></div>
+    </section>
+
+    <section id="s7">
+      <div class="kicker"><span class="no">07</span><span class="bar"></span><span class="lab">Membership</span></div>
+      <h2>会员等级与折扣（省钱核心）</h2>
+      <p>等级越高、折扣越大（相对市场参考价）。累计<b>储值</b>或累计<b>消费</b>任一达标即自动晋升，<strong>只升不降</strong>。</p>
+      <div class="card hair">
+        <div class="tier" style="--o:.5"><span class="medal" style="color:#c9a15c">铜牌</span><div class="grad"></div><div class="disc"><b class="num">9.2</b> 折</div><div class="need">注册默认 · 邀请码入会</div></div>
+        <div class="tier" style="--o:.62"><span class="medal" style="color:#cfd6e2">银牌</span><div class="grad"></div><div class="disc"><b class="num">8.6</b> 折</div><div class="need">储值 ≥500w 或消费 ≥3000w</div></div>
+        <div class="tier" style="--o:.74"><span class="medal" style="color:#e3c27d">金牌</span><div class="grad"></div><div class="disc"><b class="num">7.2</b> 折</div><div class="need">储值 ≥1000w 或消费 ≥6000w</div></div>
+        <div class="tier" style="--o:.86"><span class="medal" style="color:#8fd0ff">钻石</span><div class="grad"></div><div class="disc"><b class="num">6.4</b> 折</div><div class="need">储值 ≥5000w 或消费 ≥1.5 亿</div></div>
+        <div class="tier" style="--o:1"><span class="medal" style="color:#f7e3ae">至尊</span><div class="grad"></div><div class="disc"><b class="num">5.8</b> 折</div><div class="need">储值 ≥1 亿 或消费 ≥5 亿</div></div>
+      </div>
+      <div class="note warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div>晋升按<b>累计储值 / 累计消费</b>计算（储值流水正额、消费取绝对值），登录时自动结算；手动指定等级不会被降级，达标更高档仍会自动晋升。</div></div>
+    </section>
+
+    <section id="s8">
+      <div class="kicker"><span class="no">08</span><span class="bar"></span><span class="lab">Recycle</span></div>
+      <h2>材料回收（回血）</h2>
+      <p>多余的装备 / 材料可以卖给平台换银币：个人中心「材料回收」提交卖单 → 平台确认 → 完成后金额直接入余额。回收单同样支持状态筛选、取消与删除。</p>
+      <div class="card hair">
+        <div class="flow">
+          <span class="st g">待确认</span><span class="ar">→</span>
+          <span class="st">已确认</span><span class="ar">→</span>
+          <span class="st gr">已完成 · 入余额</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="s9">
+      <div class="kicker"><span class="no">09</span><span class="bar"></span><span class="lab">Loadouts</span></div>
+      <h2>配装方案广场（抄作业神器）</h2>
+      <p>会员分享的配装方案集中在广场展示，看中即可照抄：</p>
+      <div class="card hair">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+          <div class="qc"><div class="t">👍 点赞 / 点踩</div><div class="d">为好方案投票，热门优先展示</div></div>
+          <div class="qc"><div class="t">⭐ 收藏</div><div class="d">攒自己的配装库，随取随用</div></div>
+          <div class="qc"><div class="t">🛒 一键加入打造申请</div><div class="d">整套装装备原样下单，不用逐件找</div></div>
+          <div class="qc"><div class="t">⚖️ 方案对比</div><div class="d">两套方案并排比价格与档位</div></div>
+          <div class="qc"><div class="t">🎁 打赏作者</div><div class="d">方案好用，请作者喝一杯</div></div>
+          <div class="qc"><div class="t">🔗 分享</div><div class="d">生成链接发好友，点开即看</div></div>
+        </div>
+      </div>
+      <div class="note info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div>上传自己的方案前需同意《配装方案共享上传须知》（默认开源授权、署名权保留）；方案版本协议更新后需重新勾选一次。</div></div>
+    </section>
+
+    <section id="s10">
+      <div class="kicker"><span class="no">10</span><span class="bar"></span><span class="lab">Notify &amp; Contact</span></div>
+      <h2>消息通知与联系客服</h2>
+      <h3>站内通知</h3>
+      <p>顶栏铃铛显示未读数，点击查看通知全文；下单成功、转账到账、工单回复、协议更新都会在这里提醒。个人中心「消息通知」支持单条删除、批量管理与全部已读。</p>
+      <h3>浏览器通知（页面后台也能收到提醒）</h3>
+      <div class="steps">
+        <li><b>开启开关</b><span>点铃铛菜单或消息中心页的「浏览器通知」开关。</span></li>
+        <li><b>允许授权</b><span>浏览器弹出授权询问时点「允许」。</span></li>
+        <li><b>后台提醒</b><span>切到别的网页 / 最小化时收到新通知，会弹出系统通知，点击直达对应页面。</span></li>
+      </div>
+      <h3>联系在线管理</h3>
+      <div class="kook">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg></div>
+        <div><div class="tt">KOOK 频道 · 在线管理值班</div><div class="ds">下单疑问、交付进度、回收确认，进频道找在线管理最快</div></div>
+        <a class="go btn-gold" href="https://kook.vip/EV07L8" target="_blank" rel="noopener noreferrer">进入频道</a>
+      </div>
+      <div class="note warn" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div>也可以直接<b>在失序之地游戏内联系铁铁</b>；下单成功弹窗与站内通知里都附有本页联系方式。</div></div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div>万事屋 · 失序之地装备工坊 — 本教程为独立图文版，随功能更新同步维护</div>
+  <div style="margin-top:4px">在线管理：<a href="https://kook.vip/EV07L8" target="_blank" rel="noopener noreferrer">kook.vip/EV07L8</a></div>
+</footer>
+
+<button id="backtop" title="回到顶部" aria-label="回到顶部">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll("#tocNav a"));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  var progress = document.getElementById("progress");
+  var backtop = document.getElementById("backtop");
+
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    backtop.classList.toggle("show", h.scrollTop > 480);
+    var cur = 0;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i] && sections[i].getBoundingClientRect().top <= 120) cur = i;
+    }
+    links.forEach(function (a, i) { a.classList.toggle("on", i === cur); });
+  }
+  document.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  backtop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  links.forEach(function (a) {
+    a.addEventListener("click", function () {
+      links.forEach(function (x) { x.classList.remove("on"); });
+      a.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

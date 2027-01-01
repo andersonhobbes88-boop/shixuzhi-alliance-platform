@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2027-01-01T17:26:00Z",
+  "projectId": "7725759640482365480",
+  "archive": "万事屋联盟平台-code-lite-source-r2-20270102.zip",
+  "archiveSha256": "80e6a7fd6973f254a6944a101478bab6d53195d00091841f5eee72aa27ecd3c0",
+  "fileCount": 1347,
+  "compressedBytes": 12225908,
+  "excluded": [
+    ".cache",
+    ".git",
+    ".next",
+    "artifacts",
+    "coverage",
+    "dist",
+    "logs",
+    "node_modules",
+    "docs/report-preview",
+    "*.env*",
+    "*.pdf",
+    "tsconfig.tsbuildinfo",
+    "assets/equipment-icon-filled.xlsx",
+    "local/icons.json",
+    "local/report-page-1.png",
+    "migrations/20261218_materials.sql",
+    "public/og-share.jpg",
+    "src/lib/ai/vision-data/sx-icons-v2.bin"
+  ],
+  "containsCredentials": false
+}

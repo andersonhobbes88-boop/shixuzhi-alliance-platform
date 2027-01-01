@@ -1,0 +1,187 @@
+{
+  "generated_at": "2027-01-02T00:37:55+08:00",
+  "currency": {
+    "unit": "银币",
+    "usage": "站内会员余额、订单结算、回收、互转与推广奖励的记账单位（游戏内银币口径）",
+    "source": "src/lib/data/shop.ts / product.member_levels / product.app_settings"
+  },
+  "points": {
+    "found": false,
+    "conclusion": "当前仓库代码与 product 正式库中未发现独立「积分」字段、积分账户表或「积分→银币」兑换配置。",
+    "note": "若联盟台需要积分体系，需要在新建平台侧单独定义；本数据包不臆造换算比例。"
+  },
+  "silver_rules": {
+    "transfer_fee_rate": 0.03,
+    "transfer_fee_formula": "收款方实际到账 = 转账金额 × (1 - 0.03)",
+    "promo_rate": 0.03,
+    "promo_formula": "推广奖励 = 被邀请会员已完成交付消费金额 × 0.03",
+    "sources": [
+      "src/lib/data/shop.ts"
+    ]
+  },
+  "markup_settings": {
+    "defaults": {
+      "guild_markup": 0.3,
+      "reseller_markup": 0.55,
+      "market_markup": 0.65
+    },
+    "active": {
+      "guild_markup": 0.3,
+      "market_markup": 0.65,
+      "reseller_markup": 0.55
+    },
+    "formula": "售价 = 成本 × (1 + markup)"
+  },
+  "discount_conversion": {
+    "market_base_markup": 0.8,
+    "formula": "discount_rate = (1 + member_markup) / (1 + 0.8)",
+    "examples": [
+      {
+        "level": "未注册玩家",
+        "markup": 0.65,
+        "discount_rate": 0.9167,
+        "discount_percent": "92%"
+      },
+      {
+        "level": "注册用户",
+        "markup": 0.65,
+        "discount_rate": 0.9167,
+        "discount_percent": "92%"
+      },
+      {
+        "level": "工会与好友",
+        "markup": 0.45,
+        "discount_rate": 0.8056,
+        "discount_percent": "81%"
+      },
+      {
+        "level": "内部集采",
+        "markup": 0.25,
+        "discount_rate": 0.6944,
+        "discount_percent": "69%"
+      }
+    ],
+    "source": "src/lib/calc/discount.ts"
+  },
+  "recycle": {
+    "accept_raw": true,
+    "accept_semi": true,
+    "raw_rate": 0.8,
+    "semi_rate": 1,
+    "rate_source": "product.app_settings 未写入 recycle_rate_raw/recycle_rate_semi 覆盖值，按 src/lib/data/pricing.ts 默认值导出",
+    "formula": "回收单价 = 对应品类市价 × 回收比例"
+  },
+  "market_settings": {
+    "enabled": true,
+    "hourlyPrice": 500000,
+    "monthlyPrice": 5000000,
+    "hourlyMinutes": 60,
+    "allowedLevelIds": [
+      25,
+      26
+    ]
+  },
+  "rule_zero_tier_ban": "true",
+  "member_levels": [
+    {
+      "id": 23,
+      "name": "未注册玩家",
+      "markup": 0.65,
+      "credit_limit": 0,
+      "sort_order": 0,
+      "active": true,
+      "recharge_threshold": 0,
+      "consume_threshold": 0,
+      "is_default": false,
+      "in_promotion": false,
+      "updated_at": "2026-12-18T01:26:39.312521+08:00",
+      "has_icon": false
+    },
+    {
+      "id": 24,
+      "name": "注册用户",
+      "markup": 0.65,
+      "credit_limit": 0,
+      "sort_order": 1,
+      "active": true,
+      "recharge_threshold": 0,
+      "consume_threshold": 0,
+      "is_default": true,
+      "in_promotion": false,
+      "updated_at": "2026-12-18T01:26:39.312521+08:00",
+      "has_icon": false
+    },
+    {
+      "id": 25,
+      "name": "工会与好友",
+      "markup": 0.45,
+      "credit_limit": 1000000,
+      "sort_order": 2,
+      "active": true,
+      "recharge_threshold": 0,
+      "consume_threshold": 0,
+      "is_default": false,
+      "in_promotion": false,
+      "updated_at": "2026-12-18T01:26:39.312521+08:00",
+      "has_icon": false
+    },
+    {
+      "id": 26,
+      "name": "内部集采",
+      "markup": 0.25,
+      "credit_limit": 20000000,
+      "sort_order": 3,
+      "active": true,
+      "recharge_threshold": 0,
+      "consume_threshold": 0,
+      "is_default": false,
+      "in_promotion": false,
+      "updated_at": "2026-12-18T01:26:39.312521+08:00",
+      "has_icon": false
+    }
+  ],
+  "app_settings_safe": [
+    {
+      "key": "guild_markup",
+      "value": "0.3",
+      "description": "工会价格利润率（默认 30%，出售价=成本×(1+利润率)）",
+      "updated_at": "2026-09-13T04:21:57.007+08:00"
+    },
+    {
+      "key": "market_markup",
+      "value": "0.65",
+      "description": "集市推荐上架价利润率（默认 65%，已含交易/创建费考量）",
+      "updated_at": "2026-09-13T04:21:57.007+08:00"
+    },
+    {
+      "key": "market_settings",
+      "value": "{\"enabled\": true, \"hourlyPrice\": 500000, \"monthlyPrice\": 5000000, \"hourlyMinutes\": 60, \"allowedLevelIds\": [25, 26]}",
+      "description": null,
+      "updated_at": "2026-12-18T01:26:39.312521+08:00"
+    },
+    {
+      "key": "recycle_accept_raw",
+      "value": "1",
+      "description": null,
+      "updated_at": "2027-01-01T19:38:04.784+08:00"
+    },
+    {
+      "key": "recycle_accept_semi",
+      "value": "1",
+      "description": null,
+      "updated_at": "2027-01-01T19:38:04.784+08:00"
+    },
+    {
+      "key": "reseller_markup",
+      "value": "0.55",
+      "description": "内部收售官对外报价利润率（默认 55%）",
+      "updated_at": "2026-09-13T04:21:57.007+08:00"
+    },
+    {
+      "key": "rule_zero_tier_ban",
+      "value": "true",
+      "description": null,
+      "updated_at": "2026-09-21T06:32:06.19947+08:00"
+    }
+  ]
+}

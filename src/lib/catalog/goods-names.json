@@ -1,0 +1,82 @@
+{
+  "6级远征宝箱": {
+    "name": "6级远征宝箱",
+    "pending": true
+  },
+  "7级远征宝箱": {
+    "name": "7级远征宝箱",
+    "pending": true
+  },
+  "8级远征宝箱": {
+    "name": "8级远征宝箱",
+    "pending": true
+  },
+  "1级远征地图宝箱": {
+    "name": "1级远征地图宝箱",
+    "pending": true
+  },
+  "2级远征地图宝箱": {
+    "name": "2级远征地图宝箱",
+    "pending": true
+  },
+  "3级远征地图宝箱": {
+    "name": "3级远征地图宝箱",
+    "pending": true
+  },
+  "4级远征地图宝箱": {
+    "name": "4级远征地图宝箱",
+    "pending": true
+  },
+  "10级远征地图宝箱": {
+    "name": "10级远征地图宝箱",
+    "pending": true
+  },
+  "11级远征地图宝箱": {
+    "name": "11级远征地图宝箱",
+    "pending": true
+  },
+  "12级远征地图宝箱": {
+    "name": "12级远征地图宝箱",
+    "pending": true
+  },
+  "古朴的箱子": {
+    "name": "古朴的箱子",
+    "pending": true
+  },
+  "5级深渊钥匙": {
+    "name": "5级深渊钥匙",
+    "pending": true
+  },
+  "6级深渊钥匙": {
+    "name": "6级深渊钥匙",
+    "pending": true
+  },
+  "7级深渊钥匙": {
+    "name": "7级深渊钥匙",
+    "pending": true
+  },
+  "稀有4级金洞地图": {
+    "name": "4级金洞地图",
+    "pending": false
+  },
+  "罕见4级金洞地图": {
+    "name": "4级金洞地图",
+    "pending": false
+  },
+  "史诗4级金洞地图": {
+    "name": "4级金洞地图",
+    "pending": false
+  },
+  "稀有5级金洞地图": {
+    "name": "5级金洞地图",
+    "pending": false
+  },
+  "罕见5级金洞地图": {
+    "name": "5级金洞地图",
+    "pending": false
+  },
+  "史诗5级金洞地图": {
+    "name": "5级金洞地图",
+    "pending": false
+  }
+}

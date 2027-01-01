@@ -1,0 +1,3359 @@
+{
+ "equipment": [
+  {
+   "category": "板甲",
+   "part": "板甲防具",
+   "name": "远征",
+   "display_name": "远征甲",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 10,
+   "material2": "石",
+   "amount2": 6,
+   "artifact_key": "远征(铁)",
+   "sort_order": 0
+  },
+  {
+   "category": "板甲",
+   "part": "板甲鞋子",
+   "name": "远征",
+   "display_name": "远征鞋",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 5,
+   "material2": "石",
+   "amount2": 3,
+   "artifact_key": "远征(铁)",
+   "sort_order": 1
+  },
+  {
+   "category": "板甲",
+   "part": "板甲帽子",
+   "name": "远征",
+   "display_name": "远征头",
+   "alias": "无敌头",
+   "material1": "铁",
+   "amount1": 5,
+   "material2": "石",
+   "amount2": 3,
+   "artifact_key": "远征(铁)",
+   "sort_order": 2
+  },
+  {
+   "category": "板甲",
+   "part": "板甲防具",
+   "name": "北境",
+   "display_name": "北境甲",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 10,
+   "material2": "石",
+   "amount2": 6,
+   "artifact_key": "北境(铁)",
+   "sort_order": 3
+  },
+  {
+   "category": "板甲",
+   "part": "板甲鞋子",
+   "name": "北境",
+   "display_name": "北境鞋",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 5,
+   "material2": "石",
+   "amount2": 3,
+   "artifact_key": "北境(铁)",
+   "sort_order": 4
+  },
+  {
+   "category": "板甲",
+   "part": "板甲帽子",
+   "name": "北境",
+   "display_name": "北境头",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 5,
+   "material2": "石",
+   "amount2": 3,
+   "artifact_key": "北境(铁)",
+   "sort_order": 5
+  },
+  {
+   "category": "板甲",
+   "part": "板甲防具",
+   "name": "明光",
+   "display_name": "明光甲",
+   "alias": "懦夫甲",
+   "material1": "铁",
+   "amount1": 10,
+   "material2": "石",
+   "amount2": 6,
+   "artifact_key": "明光(铁)",
+   "sort_order": 6
+  },
+  {
+   "category": "板甲",
+   "part": "板甲鞋子",
+   "name": "明光",
+   "display_name": "明光鞋",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 5,
+   "material2": "石",
+   "amount2": 3,
+   "artifact_key": "明光(铁)",
+   "sort_order": 7
+  },
+  {
+   "category": "板甲",
+   "part": "板甲帽子",
+   "name": "明光",
+   "display_name": "明光头",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 5,
+   "material2": "石",
+   "amount2": 3,
+   "artifact_key": "明光(铁)",
+   "sort_order": 8
+  },
+  {
+   "category": "板甲",
+   "part": "板甲防具",
+   "name": "机工",
+   "display_name": "机工甲",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 10,
+   "material2": "石",
+   "amount2": 6,
+   "artifact_key": "机工(铁)",
+   "sort_order": 9
+  },
+  {
+   "category": "板甲",
+   "part": "板甲鞋子",
+   "name": "机工",
+   "display_name": "机工鞋",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 5,
+   "material2": "石",
+   "amount2": 3,
+   "artifact_key": "机工(铁)",
+   "sort_order": 10
+  },
+  {
+   "category": "板甲",
+   "part": "板甲帽子",
+   "name": "机工",
+   "display_name": "机工头",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 5,
+   "material2": "石",
+   "amount2": 3,
+   "artifact_key": "机工(铁)",
+   "sort_order": 11
+  },
+  {
+   "category": "板甲",
+   "part": "板甲防具",
+   "name": "幽影",
+   "display_name": "幽影甲",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 10,
+   "material2": "石",
+   "amount2": 6,
+   "artifact_key": "幽影(铁)",
+   "sort_order": 12
+  },
+  {
+   "category": "板甲",
+   "part": "板甲鞋子",
+   "name": "幽影",
+   "display_name": "幽影鞋",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 5,
+   "material2": "石",
+   "amount2": 3,
+   "artifact_key": "幽影(铁)",
+   "sort_order": 13
+  },
+  {
+   "category": "板甲",
+   "part": "板甲帽子",
+   "name": "幽影",
+   "display_name": "幽影头",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 5,
+   "material2": "石",
+   "amount2": 3,
+   "artifact_key": "幽影(铁)",
+   "sort_order": 14
+  },
+  {
+   "category": "板甲",
+   "part": "板甲防具",
+   "name": "蚀刻",
+   "display_name": "蚀刻甲",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 10,
+   "material2": "石",
+   "amount2": 6,
+   "artifact_key": "蚀刻(铁)",
+   "sort_order": 15
+  },
+  {
+   "category": "板甲",
+   "part": "板甲鞋子",
+   "name": "蚀刻",
+   "display_name": "蚀刻鞋",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 5,
+   "material2": "石",
+   "amount2": 3,
+   "artifact_key": "蚀刻(铁)",
+   "sort_order": 16
+  },
+  {
+   "category": "板甲",
+   "part": "板甲帽子",
+   "name": "蚀刻",
+   "display_name": "蚀刻头",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 5,
+   "material2": "石",
+   "amount2": 3,
+   "artifact_key": "蚀刻(铁)",
+   "sort_order": 17
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲衣服",
+   "name": "冰原狩猎",
+   "display_name": "冰原狩猎衣",
+   "alias": "吸血衣",
+   "material1": "皮",
+   "amount1": 10,
+   "material2": "棉",
+   "amount2": 6,
+   "artifact_key": "冰原狩猎(皮)",
+   "sort_order": 18
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲鞋子",
+   "name": "冰原狩猎",
+   "display_name": "冰原狩猎鞋",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "冰原狩猎(皮)",
+   "sort_order": 19
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲帽子",
+   "name": "冰原狩猎",
+   "display_name": "冰原狩猎帽",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "冰原狩猎(皮)",
+   "sort_order": 20
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲衣服",
+   "name": "高地疾风",
+   "display_name": "高地疾风衣",
+   "alias": "隐身衣",
+   "material1": "皮",
+   "amount1": 10,
+   "material2": "棉",
+   "amount2": 6,
+   "artifact_key": "高地疾风(皮)",
+   "sort_order": 21
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲鞋子",
+   "name": "高地疾风",
+   "display_name": "高地疾风鞋",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "高地疾风(皮)",
+   "sort_order": 22
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲帽子",
+   "name": "高地疾风",
+   "display_name": "高地疾风帽",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "高地疾风(皮)",
+   "sort_order": 23
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲衣服",
+   "name": "机工游侠",
+   "display_name": "机工游侠衣",
+   "alias": "roll甲",
+   "material1": "皮",
+   "amount1": 10,
+   "material2": "棉",
+   "amount2": 6,
+   "artifact_key": "机工游侠(皮)",
+   "sort_order": 24
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲鞋子",
+   "name": "机工游侠",
+   "display_name": "机工游侠鞋",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "机工游侠(皮)",
+   "sort_order": 25
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲帽子",
+   "name": "机工游侠",
+   "display_name": "机工游侠帽",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "机工游侠(皮)",
+   "sort_order": 26
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲衣服",
+   "name": "流亡者",
+   "display_name": "流亡者衣",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 10,
+   "material2": "棉",
+   "amount2": 6,
+   "artifact_key": "流亡者(皮)",
+   "sort_order": 27
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲鞋子",
+   "name": "流亡者",
+   "display_name": "流亡者鞋",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "流亡者(皮)",
+   "sort_order": 28
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲帽子",
+   "name": "流亡者",
+   "display_name": "流亡者帽",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "流亡者(皮)",
+   "sort_order": 29
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲衣服",
+   "name": "沙漠之影",
+   "display_name": "沙漠之影衣",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 10,
+   "material2": "棉",
+   "amount2": 6,
+   "artifact_key": "沙漠之影(皮)",
+   "sort_order": 30
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲鞋子",
+   "name": "沙漠之影",
+   "display_name": "沙漠之影鞋",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "沙漠之影(皮)",
+   "sort_order": 31
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲帽子",
+   "name": "沙漠之影",
+   "display_name": "沙漠之影帽",
+   "alias": "灯泡头",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "沙漠之影(皮)",
+   "sort_order": 32
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲衣服",
+   "name": "伏魔斗铠",
+   "display_name": "伏魔斗铠衣",
+   "alias": "大圣衣",
+   "material1": "皮",
+   "amount1": 10,
+   "material2": "棉",
+   "amount2": 6,
+   "artifact_key": "伏魔斗铠(皮)",
+   "sort_order": 33
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲鞋子",
+   "name": "伏魔斗铠",
+   "display_name": "伏魔斗铠鞋",
+   "alias": "大圣鞋",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "伏魔斗铠(皮)",
+   "sort_order": 34
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲帽子",
+   "name": "伏魔斗铠",
+   "display_name": "伏魔斗铠帽",
+   "alias": "大圣头",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "伏魔斗铠(皮)",
+   "sort_order": 35
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲衣服",
+   "name": "灵蛇风衣",
+   "display_name": "灵蛇风衣衣",
+   "alias": "电甲",
+   "material1": "皮",
+   "amount1": 10,
+   "material2": "棉",
+   "amount2": 6,
+   "artifact_key": "灵蛇风衣(皮)",
+   "sort_order": 36
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲鞋子",
+   "name": "灵蛇风衣",
+   "display_name": "灵蛇风衣鞋",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "灵蛇风衣(皮)",
+   "sort_order": 37
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲帽子",
+   "name": "灵蛇风衣",
+   "display_name": "灵蛇风衣帽",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "灵蛇风衣(皮)",
+   "sort_order": 38
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲衣服",
+   "name": "风之子",
+   "display_name": "风之子衣",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 10,
+   "material2": "棉",
+   "amount2": 6,
+   "artifact_key": "",
+   "sort_order": 39
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲鞋子",
+   "name": "风之子",
+   "display_name": "风之子鞋",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "",
+   "sort_order": 40
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲帽子",
+   "name": "风之子",
+   "display_name": "风之子帽",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "",
+   "sort_order": 41
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲衣服",
+   "name": "铁血征骑",
+   "display_name": "铁血征骑衣",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 10,
+   "material2": "棉",
+   "amount2": 6,
+   "artifact_key": "",
+   "sort_order": 42
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲鞋子",
+   "name": "铁血征骑",
+   "display_name": "铁血征骑鞋",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "",
+   "sort_order": 43
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲帽子",
+   "name": "铁血征骑",
+   "display_name": "铁血征骑帽",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "",
+   "sort_order": 44
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲衣服",
+   "name": "熔岩械徒",
+   "display_name": "熔岩械徒衣",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 10,
+   "material2": "棉",
+   "amount2": 6,
+   "artifact_key": "",
+   "sort_order": 45
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲鞋子",
+   "name": "熔岩械徒",
+   "display_name": "熔岩械徒鞋",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "",
+   "sort_order": 46
+  },
+  {
+   "category": "皮甲",
+   "part": "皮甲帽子",
+   "name": "熔岩械徒",
+   "display_name": "熔岩械徒帽",
+   "alias": "",
+   "material1": "皮",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "",
+   "sort_order": 47
+  },
+  {
+   "category": "布甲",
+   "part": "布甲衣服",
+   "name": "机工学士",
+   "display_name": "机工学士衣",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 16,
+   "material2": null,
+   "amount2": 0,
+   "artifact_key": "机工学士(棉)",
+   "sort_order": 48
+  },
+  {
+   "category": "布甲",
+   "part": "布甲鞋子",
+   "name": "机工学士",
+   "display_name": "机工学士鞋",
+   "alias": "",
+   "material1": null,
+   "amount1": 0,
+   "material2": "棉",
+   "amount2": 8,
+   "artifact_key": "机工学士(棉)",
+   "sort_order": 49
+  },
+  {
+   "category": "布甲",
+   "part": "布甲帽子",
+   "name": "机工学士",
+   "display_name": "机工学士帽",
+   "alias": "",
+   "material1": null,
+   "amount1": 0,
+   "material2": "棉",
+   "amount2": 8,
+   "artifact_key": "机工学士(棉)",
+   "sort_order": 50
+  },
+  {
+   "category": "布甲",
+   "part": "布甲衣服",
+   "name": "福音术士",
+   "display_name": "福音术士衣",
+   "alias": "无敌衣",
+   "material1": "棉",
+   "amount1": 16,
+   "material2": null,
+   "amount2": 0,
+   "artifact_key": "福音术士(棉)",
+   "sort_order": 51
+  },
+  {
+   "category": "布甲",
+   "part": "布甲鞋子",
+   "name": "福音术士",
+   "display_name": "福音术士鞋",
+   "alias": "",
+   "material1": null,
+   "amount1": 0,
+   "material2": "棉",
+   "amount2": 8,
+   "artifact_key": "福音术士(棉)",
+   "sort_order": 52
+  },
+  {
+   "category": "布甲",
+   "part": "布甲帽子",
+   "name": "福音术士",
+   "display_name": "福音术士帽",
+   "alias": "",
+   "material1": null,
+   "amount1": 0,
+   "material2": "棉",
+   "amount2": 8,
+   "artifact_key": "福音术士(棉)",
+   "sort_order": 53
+  },
+  {
+   "category": "布甲",
+   "part": "布甲衣服",
+   "name": "圣贤隐士",
+   "display_name": "圣贤隐士衣",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 16,
+   "material2": null,
+   "amount2": 0,
+   "artifact_key": "圣贤隐士(棉)",
+   "sort_order": 54
+  },
+  {
+   "category": "布甲",
+   "part": "布甲鞋子",
+   "name": "圣贤隐士",
+   "display_name": "圣贤隐士鞋",
+   "alias": "",
+   "material1": null,
+   "amount1": 0,
+   "material2": "棉",
+   "amount2": 8,
+   "artifact_key": "圣贤隐士(棉)",
+   "sort_order": 55
+  },
+  {
+   "category": "布甲",
+   "part": "布甲帽子",
+   "name": "圣贤隐士",
+   "display_name": "圣贤隐士帽",
+   "alias": "",
+   "material1": null,
+   "amount1": 0,
+   "material2": "棉",
+   "amount2": 8,
+   "artifact_key": "圣贤隐士(棉)",
+   "sort_order": 56
+  },
+  {
+   "category": "布甲",
+   "part": "布甲衣服",
+   "name": "芦衣学士",
+   "display_name": "芦衣学士衣",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 16,
+   "material2": null,
+   "amount2": 0,
+   "artifact_key": "芦衣学士(棉)",
+   "sort_order": 57
+  },
+  {
+   "category": "布甲",
+   "part": "布甲鞋子",
+   "name": "芦衣学士",
+   "display_name": "芦衣学士鞋",
+   "alias": "",
+   "material1": null,
+   "amount1": 0,
+   "material2": "棉",
+   "amount2": 8,
+   "artifact_key": "芦衣学士(棉)",
+   "sort_order": 58
+  },
+  {
+   "category": "布甲",
+   "part": "布甲帽子",
+   "name": "芦衣学士",
+   "display_name": "芦衣学士帽",
+   "alias": "",
+   "material1": null,
+   "amount1": 0,
+   "material2": "棉",
+   "amount2": 8,
+   "artifact_key": "芦衣学士(棉)",
+   "sort_order": 59
+  },
+  {
+   "category": "布甲",
+   "part": "布甲衣服",
+   "name": "大巫长袍",
+   "display_name": "大巫长袍衣",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 16,
+   "material2": null,
+   "amount2": 0,
+   "artifact_key": "大巫长袍(棉)",
+   "sort_order": 60
+  },
+  {
+   "category": "布甲",
+   "part": "布甲鞋子",
+   "name": "大巫长袍",
+   "display_name": "大巫长袍鞋",
+   "alias": "",
+   "material1": null,
+   "amount1": 0,
+   "material2": "棉",
+   "amount2": 8,
+   "artifact_key": "大巫长袍(棉)",
+   "sort_order": 61
+  },
+  {
+   "category": "布甲",
+   "part": "布甲帽子",
+   "name": "大巫长袍",
+   "display_name": "大巫长袍帽",
+   "alias": "回蓝头",
+   "material1": null,
+   "amount1": 0,
+   "material2": "棉",
+   "amount2": 8,
+   "artifact_key": "大巫长袍(棉)",
+   "sort_order": 62
+  },
+  {
+   "category": "布甲",
+   "part": "布甲衣服",
+   "name": "阴魂长袍",
+   "display_name": "阴魂长袍衣",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 16,
+   "material2": null,
+   "amount2": 8,
+   "artifact_key": "阴魂长袍(棉)",
+   "sort_order": 63
+  },
+  {
+   "category": "布甲",
+   "part": "布甲鞋子",
+   "name": "阴魂长袍",
+   "display_name": "阴魂长袍鞋",
+   "alias": "",
+   "material1": null,
+   "amount1": 0,
+   "material2": "棉",
+   "amount2": 8,
+   "artifact_key": "阴魂长袍(棉)",
+   "sort_order": 64
+  },
+  {
+   "category": "布甲",
+   "part": "布甲帽子",
+   "name": "阴魂长袍",
+   "display_name": "阴魂长袍帽",
+   "alias": "",
+   "material1": null,
+   "amount1": 0,
+   "material2": "棉",
+   "amount2": 8,
+   "artifact_key": "阴魂长袍(棉)",
+   "sort_order": 65
+  },
+  {
+   "category": "布甲",
+   "part": "布甲衣服",
+   "name": "智者长袍",
+   "display_name": "智者长袍衣",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 16,
+   "material2": null,
+   "amount2": 8,
+   "artifact_key": "智者长袍(棉)",
+   "sort_order": 66
+  },
+  {
+   "category": "布甲",
+   "part": "布甲鞋子",
+   "name": "智者长袍",
+   "display_name": "智者长袍鞋",
+   "alias": "",
+   "material1": null,
+   "amount1": 0,
+   "material2": "棉",
+   "amount2": 8,
+   "artifact_key": "智者长袍(棉)",
+   "sort_order": 67
+  },
+  {
+   "category": "布甲",
+   "part": "布甲帽子",
+   "name": "智者长袍",
+   "display_name": "智者长袍帽",
+   "alias": "",
+   "material1": null,
+   "amount1": 0,
+   "material2": "棉",
+   "amount2": 8,
+   "artifact_key": "智者长袍(棉)",
+   "sort_order": 68
+  },
+  {
+   "category": "布甲",
+   "part": "布甲衣服",
+   "name": "狂热猎手",
+   "display_name": "狂热猎手衣",
+   "alias": "泡泡衣",
+   "material1": "石",
+   "amount1": 10,
+   "material2": "棉",
+   "amount2": 6,
+   "artifact_key": "狂热猎手(棉)",
+   "sort_order": 69
+  },
+  {
+   "category": "布甲",
+   "part": "布甲鞋子",
+   "name": "狂热猎手",
+   "display_name": "狂热猎手鞋",
+   "alias": "",
+   "material1": "石",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "狂热猎手(棉)",
+   "sort_order": 70
+  },
+  {
+   "category": "布甲",
+   "part": "布甲帽子",
+   "name": "狂热猎手",
+   "display_name": "狂热猎手帽",
+   "alias": "激光头",
+   "material1": "石",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "狂热猎手(棉)",
+   "sort_order": 71
+  },
+  {
+   "category": "布甲",
+   "part": "布甲衣服",
+   "name": "堕落巫祝",
+   "display_name": "堕落巫祝衣",
+   "alias": "",
+   "material1": "石",
+   "amount1": 10,
+   "material2": "棉",
+   "amount2": 6,
+   "artifact_key": "",
+   "sort_order": 72
+  },
+  {
+   "category": "布甲",
+   "part": "布甲鞋子",
+   "name": "堕落巫祝",
+   "display_name": "堕落巫祝鞋",
+   "alias": "",
+   "material1": "石",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "",
+   "sort_order": 73
+  },
+  {
+   "category": "布甲",
+   "part": "布甲帽子",
+   "name": "堕落巫祝",
+   "display_name": "堕落巫祝帽",
+   "alias": "",
+   "material1": "石",
+   "amount1": 5,
+   "material2": "棉",
+   "amount2": 3,
+   "artifact_key": "",
+   "sort_order": 74
+  },
+  {
+   "category": "配件",
+   "part": "配件",
+   "name": "披风",
+   "display_name": "披风",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 4,
+   "material2": "皮",
+   "amount2": 4,
+   "artifact_key": "披风",
+   "sort_order": 75
+  },
+  {
+   "category": "配件",
+   "part": "配件",
+   "name": "背包",
+   "display_name": "背包",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 6,
+   "material2": "皮",
+   "amount2": 6,
+   "artifact_key": "背包",
+   "sort_order": 76
+  },
+  {
+   "category": "配件",
+   "part": "配件",
+   "name": "狩猎披风",
+   "display_name": "狩猎披风",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 4,
+   "material2": "皮",
+   "amount2": 4,
+   "artifact_key": "狩猎披风",
+   "sort_order": 77
+  },
+  {
+   "category": "配件",
+   "part": "配件",
+   "name": "赤阳披风",
+   "display_name": "赤阳披风",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 4,
+   "material2": "皮",
+   "amount2": 4,
+   "artifact_key": "赤阳披风",
+   "sort_order": 78
+  },
+  {
+   "category": "配件",
+   "part": "配件",
+   "name": "圣灵披风",
+   "display_name": "圣灵披风",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 4,
+   "material2": "皮",
+   "amount2": 4,
+   "artifact_key": "圣灵披风",
+   "sort_order": 79
+  },
+  {
+   "category": "配件",
+   "part": "配件",
+   "name": "雷霆披风",
+   "display_name": "雷霆披风",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 4,
+   "material2": "皮",
+   "amount2": 4,
+   "artifact_key": "雷霆披风",
+   "sort_order": 80
+  },
+  {
+   "category": "配件",
+   "part": "配件",
+   "name": "教团披风",
+   "display_name": "教团披风",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 4,
+   "material2": "皮",
+   "amount2": 4,
+   "artifact_key": "教团披风",
+   "sort_order": 81
+  },
+  {
+   "category": "武器",
+   "part": "剑",
+   "name": "斩春剑",
+   "display_name": "斩春剑",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 8,
+   "material2": "皮",
+   "amount2": 6,
+   "artifact_key": "斩春剑",
+   "sort_order": 82
+  },
+  {
+   "category": "武器",
+   "part": "剑",
+   "name": "自然双剑",
+   "display_name": "自然双剑",
+   "alias": "",
+   "material1": "石",
+   "amount1": 16,
+   "material2": "皮",
+   "amount2": 8,
+   "artifact_key": "自然双剑",
+   "sort_order": 83
+  },
+  {
+   "category": "武器",
+   "part": "剑",
+   "name": "暗夜大剑",
+   "display_name": "暗夜大剑",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 16,
+   "material2": "皮",
+   "amount2": 8,
+   "artifact_key": "暗夜大剑",
+   "sort_order": 84
+  },
+  {
+   "category": "武器",
+   "part": "剑",
+   "name": "誓约大剑",
+   "display_name": "誓约大剑",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 15,
+   "material2": "木",
+   "amount2": 9,
+   "artifact_key": "誓约大剑",
+   "sort_order": 85
+  },
+  {
+   "category": "武器",
+   "part": "斧头",
+   "name": "战斧",
+   "display_name": "战斧",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 8,
+   "material2": "木",
+   "amount2": 8,
+   "artifact_key": "战斧",
+   "sort_order": 86
+  },
+  {
+   "category": "武器",
+   "part": "斧头",
+   "name": "长斧",
+   "display_name": "长斧",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 8,
+   "material2": "木",
+   "amount2": 16,
+   "artifact_key": "长斧",
+   "sort_order": 87
+  },
+  {
+   "category": "武器",
+   "part": "斧头",
+   "name": "开山斧",
+   "display_name": "开山斧",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 12,
+   "material2": "木",
+   "amount2": 12,
+   "artifact_key": "开山斧",
+   "sort_order": 88
+  },
+  {
+   "category": "武器",
+   "part": "斧头",
+   "name": "断罪斧",
+   "display_name": "断罪斧",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 15,
+   "material2": "木",
+   "amount2": 9,
+   "artifact_key": "断罪斧",
+   "sort_order": 89
+  },
+  {
+   "category": "武器",
+   "part": "锤杖",
+   "name": "机械锤杖",
+   "display_name": "机械锤杖",
+   "alias": "跳锤",
+   "material1": "铁",
+   "amount1": 10,
+   "material2": "木",
+   "amount2": 6,
+   "artifact_key": "机械锤杖",
+   "sort_order": 90
+  },
+  {
+   "category": "武器",
+   "part": "锤杖",
+   "name": "骨朵锤杖",
+   "display_name": "骨朵锤杖",
+   "alias": "沉默驱散锤",
+   "material1": "石",
+   "amount1": 18,
+   "material2": "木",
+   "amount2": 6,
+   "artifact_key": "骨朵锤杖",
+   "sort_order": 91
+  },
+  {
+   "category": "武器",
+   "part": "锤杖",
+   "name": "玄铁金钉杖",
+   "display_name": "玄铁金钉杖",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 16,
+   "material2": "木",
+   "amount2": 8,
+   "artifact_key": "玄铁金钉杖",
+   "sort_order": 92
+  },
+  {
+   "category": "武器",
+   "part": "锤杖",
+   "name": "格里斯锤杖",
+   "display_name": "格里斯锤杖",
+   "alias": "缩小锤",
+   "material1": "石",
+   "amount1": 15,
+   "material2": "铁",
+   "amount2": 9,
+   "artifact_key": "格里斯锤杖",
+   "sort_order": 93
+  },
+  {
+   "category": "武器",
+   "part": "棍子",
+   "name": "斗棍",
+   "display_name": "斗棍",
+   "alias": "",
+   "material1": "木",
+   "amount1": 16,
+   "material2": "铁",
+   "amount2": 8,
+   "artifact_key": "斗棍",
+   "sort_order": 94
+  },
+  {
+   "category": "武器",
+   "part": "棍子",
+   "name": "金箍棒",
+   "display_name": "金箍棒",
+   "alias": "",
+   "material1": "木",
+   "amount1": 15,
+   "material2": "铁",
+   "amount2": 9,
+   "artifact_key": "金箍棒",
+   "sort_order": 95
+  },
+  {
+   "category": "武器",
+   "part": "棍子",
+   "name": "尖刺棍",
+   "display_name": "尖刺棍",
+   "alias": "",
+   "material1": "木",
+   "amount1": 16,
+   "material2": "石",
+   "amount2": 8,
+   "artifact_key": "尖刺棍",
+   "sort_order": 96
+  },
+  {
+   "category": "武器",
+   "part": "棍子",
+   "name": "白骨棍",
+   "display_name": "白骨棍",
+   "alias": "",
+   "material1": "木",
+   "amount1": 16,
+   "material2": "石",
+   "amount2": 8,
+   "artifact_key": "白骨棍",
+   "sort_order": 97
+  },
+  {
+   "category": "武器",
+   "part": "锤子",
+   "name": "重锤",
+   "display_name": "重锤",
+   "alias": "",
+   "material1": "石",
+   "amount1": 15,
+   "material2": "铁",
+   "amount2": 9,
+   "artifact_key": "重锤",
+   "sort_order": 98
+  },
+  {
+   "category": "武器",
+   "part": "锤子",
+   "name": "骸骨锤",
+   "display_name": "骸骨锤",
+   "alias": "",
+   "material1": "石",
+   "amount1": 15,
+   "material2": "铁",
+   "amount2": 9,
+   "artifact_key": "骸骨锤",
+   "sort_order": 99
+  },
+  {
+   "category": "武器",
+   "part": "锤子",
+   "name": "机工钻锤",
+   "display_name": "机工钻锤",
+   "alias": "",
+   "material1": "石",
+   "amount1": 10,
+   "material2": "铁",
+   "amount2": 6,
+   "artifact_key": "机工钻锤",
+   "sort_order": 100
+  },
+  {
+   "category": "武器",
+   "part": "锤子",
+   "name": "凋零之锤",
+   "display_name": "凋零之锤",
+   "alias": "",
+   "material1": "石",
+   "amount1": 10,
+   "material2": "铁",
+   "amount2": 6,
+   "artifact_key": "凋零之锤",
+   "sort_order": 101
+  },
+  {
+   "category": "武器",
+   "part": "",
+   "name": "圆盾/永夜盾",
+   "display_name": "圆盾/永夜盾",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 4,
+   "material2": "木",
+   "amount2": 4,
+   "artifact_key": "",
+   "sort_order": 102
+  },
+  {
+   "category": "武器",
+   "part": "副手",
+   "name": "永夜之盾",
+   "display_name": "永夜之盾",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 4,
+   "material2": "木",
+   "amount2": 4,
+   "artifact_key": "永夜之盾",
+   "sort_order": 103
+  },
+  {
+   "category": "武器",
+   "part": "副手",
+   "name": "圣灵剑盾",
+   "display_name": "圣灵剑盾",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 4,
+   "material2": "石",
+   "amount2": 4,
+   "artifact_key": "圣灵剑盾",
+   "sort_order": 104
+  },
+  {
+   "category": "武器",
+   "part": "弓箭",
+   "name": "猎弓",
+   "display_name": "猎弓",
+   "alias": "",
+   "material1": "木",
+   "amount1": 15,
+   "material2": "皮",
+   "amount2": 9,
+   "artifact_key": "猎弓",
+   "sort_order": 105
+  },
+  {
+   "category": "武器",
+   "part": "弓箭",
+   "name": "长弓",
+   "display_name": "长弓",
+   "alias": "",
+   "material1": "木",
+   "amount1": 15,
+   "material2": "皮",
+   "amount2": 9,
+   "artifact_key": "长弓",
+   "sort_order": 106
+  },
+  {
+   "category": "武器",
+   "part": "弓箭",
+   "name": "沉眠之弓",
+   "display_name": "沉眠之弓",
+   "alias": "",
+   "material1": "木",
+   "amount1": 15,
+   "material2": "皮",
+   "amount2": 9,
+   "artifact_key": "沉眠之弓",
+   "sort_order": 107
+  },
+  {
+   "category": "武器",
+   "part": "弓箭",
+   "name": "金乌之弓",
+   "display_name": "金乌之弓",
+   "alias": "",
+   "material1": "木",
+   "amount1": 15,
+   "material2": "皮",
+   "amount2": 9,
+   "artifact_key": "金乌之弓",
+   "sort_order": 108
+  },
+  {
+   "category": "武器",
+   "part": "弩箭",
+   "name": "灵巧弩",
+   "display_name": "灵巧弩",
+   "alias": "",
+   "material1": "木",
+   "amount1": 10,
+   "material2": "皮",
+   "amount2": 6,
+   "artifact_key": "灵巧弩",
+   "sort_order": 109
+  },
+  {
+   "category": "武器",
+   "part": "弩箭",
+   "name": "霹雳短铳",
+   "display_name": "霹雳短铳",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 15,
+   "material2": "皮",
+   "amount2": 9,
+   "artifact_key": "霹雳短铳",
+   "sort_order": 110
+  },
+  {
+   "category": "武器",
+   "part": "弩箭",
+   "name": "惊雷火铳",
+   "display_name": "惊雷火铳",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 15,
+   "material2": "皮",
+   "amount2": 9,
+   "artifact_key": "惊雷火铳",
+   "sort_order": 111
+  },
+  {
+   "category": "武器",
+   "part": "匕首",
+   "name": "匕首",
+   "display_name": "匕首",
+   "alias": "",
+   "material1": "石",
+   "amount1": 10,
+   "material2": "皮",
+   "amount2": 6,
+   "artifact_key": "匕首",
+   "sort_order": 112
+  },
+  {
+   "category": "武器",
+   "part": "匕首",
+   "name": "飞爪",
+   "display_name": "飞爪",
+   "alias": "钩爪",
+   "material1": "铁",
+   "amount1": 15,
+   "material2": "皮",
+   "amount2": 9,
+   "artifact_key": "飞爪",
+   "sort_order": 113
+  },
+  {
+   "category": "武器",
+   "part": "匕首",
+   "name": "追猎之刃",
+   "display_name": "追猎之刃",
+   "alias": "血刃",
+   "material1": "石",
+   "amount1": 10,
+   "material2": "皮",
+   "amount2": 6,
+   "artifact_key": "追猎之刃",
+   "sort_order": 114
+  },
+  {
+   "category": "武器",
+   "part": "匕首",
+   "name": "隐匿刀锋",
+   "display_name": "隐匿刀锋",
+   "alias": "冥使",
+   "material1": "石",
+   "amount1": 15,
+   "material2": "皮",
+   "amount2": 9,
+   "artifact_key": "隐匿刀锋",
+   "sort_order": 115
+  },
+  {
+   "category": "武器",
+   "part": "长矛",
+   "name": "长矛",
+   "display_name": "长矛",
+   "alias": "",
+   "material1": "木",
+   "amount1": 8,
+   "material2": "石",
+   "amount2": 8,
+   "artifact_key": "长矛",
+   "sort_order": 116
+  },
+  {
+   "category": "武器",
+   "part": "长矛",
+   "name": "翼骑兵长矛",
+   "display_name": "翼骑兵长矛",
+   "alias": "",
+   "material1": "木",
+   "amount1": 12,
+   "material2": "石",
+   "amount2": 4,
+   "artifact_key": "翼骑兵长矛",
+   "sort_order": 117
+  },
+  {
+   "category": "武器",
+   "part": "长矛",
+   "name": "方天画戟",
+   "display_name": "方天画戟",
+   "alias": "",
+   "material1": "木",
+   "amount1": 16,
+   "material2": "铁",
+   "amount2": 8,
+   "artifact_key": "方天画戟",
+   "sort_order": 118
+  },
+  {
+   "category": "武器",
+   "part": "长矛",
+   "name": "邪龙意志",
+   "display_name": "邪龙意志",
+   "alias": "",
+   "material1": "木",
+   "amount1": 16,
+   "material2": "皮",
+   "amount2": 8,
+   "artifact_key": "邪龙意志",
+   "sort_order": 119
+  },
+  {
+   "category": "武器",
+   "part": "副手",
+   "name": "火把",
+   "display_name": "火把",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 4,
+   "material2": "木",
+   "amount2": 4,
+   "artifact_key": "火把",
+   "sort_order": 120
+  },
+  {
+   "category": "武器",
+   "part": "副手",
+   "name": "新月圣环",
+   "display_name": "新月圣环",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 4,
+   "material2": "木",
+   "amount2": 4,
+   "artifact_key": "新月圣环",
+   "sort_order": 121
+  },
+  {
+   "category": "武器",
+   "part": "副手",
+   "name": "黄泉之灯",
+   "display_name": "黄泉之灯",
+   "alias": "",
+   "material1": "棉",
+   "amount1": 4,
+   "material2": "木",
+   "amount2": 4,
+   "artifact_key": "黄泉之灯",
+   "sort_order": 122
+  },
+  {
+   "category": "武器",
+   "part": "火焰法杖",
+   "name": "永恒日轮",
+   "display_name": "永恒日轮",
+   "alias": "",
+   "material1": "石",
+   "amount1": 15,
+   "material2": "棉",
+   "amount2": 9,
+   "artifact_key": "永恒日轮",
+   "sort_order": 123
+  },
+  {
+   "category": "武器",
+   "part": "火焰法杖",
+   "name": "龙息法杖",
+   "display_name": "龙息法杖",
+   "alias": "",
+   "material1": "石",
+   "amount1": 15,
+   "material2": "棉",
+   "amount2": 9,
+   "artifact_key": "龙息法杖",
+   "sort_order": 124
+  },
+  {
+   "category": "武器",
+   "part": "火焰法杖",
+   "name": "焚天魔羽",
+   "display_name": "焚天魔羽",
+   "alias": "",
+   "material1": "石",
+   "amount1": 15,
+   "material2": "棉",
+   "amount2": 9,
+   "artifact_key": "焚天魔羽",
+   "sort_order": 125
+  },
+  {
+   "category": "武器",
+   "part": "火焰法杖",
+   "name": "熔岩手炮",
+   "display_name": "熔岩手炮",
+   "alias": "野火",
+   "material1": "铁",
+   "amount1": 10,
+   "material2": "石",
+   "amount2": 6,
+   "artifact_key": "熔岩手炮",
+   "sort_order": 126
+  },
+  {
+   "category": "武器",
+   "part": "奥术法杖",
+   "name": "时间沙漏",
+   "display_name": "时间沙漏",
+   "alias": "",
+   "material1": "石",
+   "amount1": 10,
+   "material2": "棉",
+   "amount2": 6,
+   "artifact_key": "时间沙漏",
+   "sort_order": 127
+  },
+  {
+   "category": "武器",
+   "part": "奥术法杖",
+   "name": "赛特权杖",
+   "display_name": "赛特权杖",
+   "alias": "",
+   "material1": "石",
+   "amount1": 15,
+   "material2": "棉",
+   "amount2": 9,
+   "artifact_key": "赛特权杖",
+   "sort_order": 128
+  },
+  {
+   "category": "武器",
+   "part": "奥术法杖",
+   "name": "万象罗盘",
+   "display_name": "万象罗盘",
+   "alias": "",
+   "material1": "石",
+   "amount1": 15,
+   "material2": "棉",
+   "amount2": 9,
+   "artifact_key": "万象罗盘",
+   "sort_order": 129
+  },
+  {
+   "category": "武器",
+   "part": "神圣法杖",
+   "name": "仁心法杖",
+   "display_name": "仁心法杖",
+   "alias": "",
+   "material1": "木",
+   "amount1": 12,
+   "material2": "棉",
+   "amount2": 4,
+   "artifact_key": "仁心法杖",
+   "sort_order": 130
+  },
+  {
+   "category": "武器",
+   "part": "神圣法杖",
+   "name": "天使审判",
+   "display_name": "天使审判",
+   "alias": "",
+   "material1": "石",
+   "amount1": 18,
+   "material2": "棉",
+   "amount2": 6,
+   "artifact_key": "天使审判",
+   "sort_order": 131
+  },
+  {
+   "category": "武器",
+   "part": "神圣法杖",
+   "name": "神圣禅杖",
+   "display_name": "神圣禅杖",
+   "alias": "",
+   "material1": "木",
+   "amount1": 12,
+   "material2": "棉",
+   "amount2": 12,
+   "artifact_key": "神圣禅杖",
+   "sort_order": 132
+  },
+  {
+   "category": "武器",
+   "part": "神圣法杖",
+   "name": "恩赐法杖",
+   "display_name": "恩赐法杖",
+   "alias": "",
+   "material1": "石",
+   "amount1": 16,
+   "material2": "棉",
+   "amount2": 8,
+   "artifact_key": "恩赐法杖",
+   "sort_order": 133
+  },
+  {
+   "category": "武器",
+   "part": "自然法杖",
+   "name": "萤火法杖",
+   "display_name": "萤火法杖",
+   "alias": "",
+   "material1": "木",
+   "amount1": 10,
+   "material2": "皮",
+   "amount2": 6,
+   "artifact_key": "萤火法杖",
+   "sort_order": 134
+  },
+  {
+   "category": "武器",
+   "part": "自然法杖",
+   "name": "藤蔓法杖",
+   "display_name": "藤蔓法杖",
+   "alias": "",
+   "material1": "木",
+   "amount1": 16,
+   "material2": "皮",
+   "amount2": 8,
+   "artifact_key": "藤蔓法杖",
+   "sort_order": 135
+  },
+  {
+   "category": "武器",
+   "part": "自然法杖",
+   "name": "生命颂歌",
+   "display_name": "生命颂歌",
+   "alias": "",
+   "material1": "木",
+   "amount1": 10,
+   "material2": "皮",
+   "amount2": 6,
+   "artifact_key": "生命颂歌",
+   "sort_order": 136
+  },
+  {
+   "category": "武器",
+   "part": "自然法杖",
+   "name": "荒原法杖",
+   "display_name": "荒原法杖",
+   "alias": "",
+   "material1": "木",
+   "amount1": 15,
+   "material2": "皮",
+   "amount2": 9,
+   "artifact_key": "荒原法杖",
+   "sort_order": 137
+  },
+  {
+   "category": "武器",
+   "part": "副手",
+   "name": "伏魔铃",
+   "display_name": "伏魔铃",
+   "alias": "",
+   "material1": "铁",
+   "amount1": 8,
+   "material2": null,
+   "amount2": 0,
+   "artifact_key": "伏魔铃",
+   "sort_order": 138
+  },
+  {
+   "category": "武器",
+   "part": "副手",
+   "name": "法老之言",
+   "display_name": "法老之言",
+   "alias": "",
+   "material1": "石",
+   "amount1": 4,
+   "material2": "铁",
+   "amount2": 4,
+   "artifact_key": "法老之言",
+   "sort_order": 139
+  },
+  {
+   "category": "采集",
+   "part": "采集工具",
+   "name": "伐木斧",
+   "display_name": "伐木斧",
+   "alias": "伐木斧头、砍树斧",
+   "material1": "铁",
+   "amount1": 4,
+   "material2": "木",
+   "amount2": 4,
+   "artifact_key": "",
+   "sort_order": 140
+  },
+  {
+   "category": "采集",
+   "part": "采集工具",
+   "name": "矿镐",
+   "display_name": "矿镐",
+   "alias": "镐子、挖矿镐",
+   "material1": "铁",
+   "amount1": 4,
+   "material2": "木",
+   "amount2": 4,
+   "artifact_key": "",
+   "sort_order": 141
+  },
+  {
+   "category": "采集",
+   "part": "采集工具",
+   "name": "石锤",
+   "display_name": "石锤",
+   "alias": "锤子、采石锤",
+   "material1": "铁",
+   "amount1": 4,
+   "material2": "木",
+   "amount2": 4,
+   "artifact_key": "",
+   "sort_order": 142
+  },
+  {
+   "category": "采集",
+   "part": "采集工具",
+   "name": "剥皮刀",
+   "display_name": "剥皮刀",
+   "alias": "剥皮小刀、割皮刀",
+   "material1": "铁",
+   "amount1": 4,
+   "material2": "木",
+   "amount2": 4,
+   "artifact_key": "",
+   "sort_order": 143
+  },
+  {
+   "category": "采集",
+   "part": "采集工具",
+   "name": "采棉刀",
+   "display_name": "采棉刀",
+   "alias": "采棉小刀、摘棉刀",
+   "material1": "铁",
+   "amount1": 4,
+   "material2": "木",
+   "amount2": 4,
+   "artifact_key": "",
+   "sort_order": 144
+  }
+ ],
+ "materialPrices": [
+  {
+   "material": "木",
+   "tier": "T2.0",
+   "price": 209
+  },
+  {
+   "material": "木",
+   "tier": "T3.0",
+   "price": 198
+  },
+  {
+   "material": "木",
+   "tier": "T4.0",
+   "price": 345
+  },
+  {
+   "material": "木",
+   "tier": "T4.1",
+   "price": 269
+  },
+  {
+   "material": "木",
+   "tier": "T4.2",
+   "price": 685
+  },
+  {
+   "material": "木",
+   "tier": "T4.3",
+   "price": 4284
+  },
+  {
+   "material": "木",
+   "tier": "T4.4",
+   "price": 0
+  },
+  {
+   "material": "木",
+   "tier": "T5.0",
+   "price": 1174
+  },
+  {
+   "material": "木",
+   "tier": "T5.1",
+   "price": 300
+  },
+  {
+   "material": "木",
+   "tier": "T5.2",
+   "price": 692
+  },
+  {
+   "material": "木",
+   "tier": "T5.3",
+   "price": 2880
+  },
+  {
+   "material": "木",
+   "tier": "T5.4",
+   "price": 0
+  },
+  {
+   "material": "木",
+   "tier": "T6.0",
+   "price": 1400
+  },
+  {
+   "material": "木",
+   "tier": "T6.1",
+   "price": 2900
+  },
+  {
+   "material": "木",
+   "tier": "T6.2",
+   "price": 3800
+  },
+  {
+   "material": "木",
+   "tier": "T6.3",
+   "price": 13000
+  },
+  {
+   "material": "木",
+   "tier": "T6.4",
+   "price": 0
+  },
+  {
+   "material": "木",
+   "tier": "T7.0",
+   "price": 5000
+  },
+  {
+   "material": "木",
+   "tier": "T7.1",
+   "price": 4748
+  },
+  {
+   "material": "木",
+   "tier": "T7.2",
+   "price": 6081
+  },
+  {
+   "material": "木",
+   "tier": "T7.3",
+   "price": 48000
+  },
+  {
+   "material": "木",
+   "tier": "T7.4",
+   "price": 0
+  },
+  {
+   "material": "木",
+   "tier": "T8.0",
+   "price": 0
+  },
+  {
+   "material": "木",
+   "tier": "T8.1",
+   "price": 0
+  },
+  {
+   "material": "木",
+   "tier": "T8.2",
+   "price": 0
+  },
+  {
+   "material": "木",
+   "tier": "T8.3",
+   "price": 0
+  },
+  {
+   "material": "木",
+   "tier": "T8.4",
+   "price": 0
+  },
+  {
+   "material": "铁",
+   "tier": "T2.0",
+   "price": 153
+  },
+  {
+   "material": "铁",
+   "tier": "T3.0",
+   "price": 207
+  },
+  {
+   "material": "铁",
+   "tier": "T4.0",
+   "price": 540
+  },
+  {
+   "material": "铁",
+   "tier": "T4.1",
+   "price": 620
+  },
+  {
+   "material": "铁",
+   "tier": "T4.2",
+   "price": 1300
+  },
+  {
+   "material": "铁",
+   "tier": "T4.3",
+   "price": 5699
+  },
+  {
+   "material": "铁",
+   "tier": "T4.4",
+   "price": 0
+  },
+  {
+   "material": "铁",
+   "tier": "T5.0",
+   "price": 670
+  },
+  {
+   "material": "铁",
+   "tier": "T5.1",
+   "price": 600
+  },
+  {
+   "material": "铁",
+   "tier": "T5.2",
+   "price": 1600
+  },
+  {
+   "material": "铁",
+   "tier": "T5.3",
+   "price": 3552
+  },
+  {
+   "material": "铁",
+   "tier": "T5.4",
+   "price": 0
+  },
+  {
+   "material": "铁",
+   "tier": "T6.0",
+   "price": 1400
+  },
+  {
+   "material": "铁",
+   "tier": "T6.1",
+   "price": 3000
+  },
+  {
+   "material": "铁",
+   "tier": "T6.2",
+   "price": 3452
+  },
+  {
+   "material": "铁",
+   "tier": "T6.3",
+   "price": 11386
+  },
+  {
+   "material": "铁",
+   "tier": "T6.4",
+   "price": 0
+  },
+  {
+   "material": "铁",
+   "tier": "T7.0",
+   "price": 8000
+  },
+  {
+   "material": "铁",
+   "tier": "T7.1",
+   "price": 3430
+  },
+  {
+   "material": "铁",
+   "tier": "T7.2",
+   "price": 6366
+  },
+  {
+   "material": "铁",
+   "tier": "T7.3",
+   "price": 57179
+  },
+  {
+   "material": "铁",
+   "tier": "T7.4",
+   "price": 0
+  },
+  {
+   "material": "铁",
+   "tier": "T8.0",
+   "price": 0
+  },
+  {
+   "material": "铁",
+   "tier": "T8.1",
+   "price": 0
+  },
+  {
+   "material": "铁",
+   "tier": "T8.2",
+   "price": 0
+  },
+  {
+   "material": "铁",
+   "tier": "T8.3",
+   "price": 0
+  },
+  {
+   "material": "铁",
+   "tier": "T8.4",
+   "price": 0
+  },
+  {
+   "material": "石",
+   "tier": "T2.0",
+   "price": 277
+  },
+  {
+   "material": "石",
+   "tier": "T3.0",
+   "price": 508
+  },
+  {
+   "material": "石",
+   "tier": "T4.0",
+   "price": 792
+  },
+  {
+   "material": "石",
+   "tier": "T4.1",
+   "price": 561
+  },
+  {
+   "material": "石",
+   "tier": "T4.2",
+   "price": 1184
+  },
+  {
+   "material": "石",
+   "tier": "T4.3",
+   "price": 4741
+  },
+  {
+   "material": "石",
+   "tier": "T4.4",
+   "price": 0
+  },
+  {
+   "material": "石",
+   "tier": "T5.0",
+   "price": 729
+  },
+  {
+   "material": "石",
+   "tier": "T5.1",
+   "price": 947
+  },
+  {
+   "material": "石",
+   "tier": "T5.2",
+   "price": 1021
+  },
+  {
+   "material": "石",
+   "tier": "T5.3",
+   "price": 4178
+  },
+  {
+   "material": "石",
+   "tier": "T5.4",
+   "price": 0
+  },
+  {
+   "material": "石",
+   "tier": "T6.0",
+   "price": 1038
+  },
+  {
+   "material": "石",
+   "tier": "T6.1",
+   "price": 1850
+  },
+  {
+   "material": "石",
+   "tier": "T6.2",
+   "price": 3850
+  },
+  {
+   "material": "石",
+   "tier": "T6.3",
+   "price": 12313
+  },
+  {
+   "material": "石",
+   "tier": "T6.4",
+   "price": 0
+  },
+  {
+   "material": "石",
+   "tier": "T7.0",
+   "price": 4857
+  },
+  {
+   "material": "石",
+   "tier": "T7.1",
+   "price": 3000
+  },
+  {
+   "material": "石",
+   "tier": "T7.2",
+   "price": 6000
+  },
+  {
+   "material": "石",
+   "tier": "T7.3",
+   "price": 42907
+  },
+  {
+   "material": "石",
+   "tier": "T7.4",
+   "price": 0
+  },
+  {
+   "material": "石",
+   "tier": "T8.0",
+   "price": 0
+  },
+  {
+   "material": "石",
+   "tier": "T8.1",
+   "price": 0
+  },
+  {
+   "material": "石",
+   "tier": "T8.2",
+   "price": 0
+  },
+  {
+   "material": "石",
+   "tier": "T8.3",
+   "price": 0
+  },
+  {
+   "material": "石",
+   "tier": "T8.4",
+   "price": 0
+  },
+  {
+   "material": "棉",
+   "tier": "T2.0",
+   "price": 192
+  },
+  {
+   "material": "棉",
+   "tier": "T3.0",
+   "price": 340
+  },
+  {
+   "material": "棉",
+   "tier": "T4.0",
+   "price": 338
+  },
+  {
+   "material": "棉",
+   "tier": "T4.1",
+   "price": 414
+  },
+  {
+   "material": "棉",
+   "tier": "T4.2",
+   "price": 1611
+  },
+  {
+   "material": "棉",
+   "tier": "T4.3",
+   "price": 7286
+  },
+  {
+   "material": "棉",
+   "tier": "T4.4",
+   "price": 0
+  },
+  {
+   "material": "棉",
+   "tier": "T5.0",
+   "price": 318
+  },
+  {
+   "material": "棉",
+   "tier": "T5.1",
+   "price": 991
+  },
+  {
+   "material": "棉",
+   "tier": "T5.2",
+   "price": 1636
+  },
+  {
+   "material": "棉",
+   "tier": "T5.3",
+   "price": 3465
+  },
+  {
+   "material": "棉",
+   "tier": "T5.4",
+   "price": 0
+  },
+  {
+   "material": "棉",
+   "tier": "T6.0",
+   "price": 842
+  },
+  {
+   "material": "棉",
+   "tier": "T6.1",
+   "price": 1000
+  },
+  {
+   "material": "棉",
+   "tier": "T6.2",
+   "price": 4801
+  },
+  {
+   "material": "棉",
+   "tier": "T6.3",
+   "price": 13509
+  },
+  {
+   "material": "棉",
+   "tier": "T6.4",
+   "price": 0
+  },
+  {
+   "material": "棉",
+   "tier": "T7.0",
+   "price": 1990
+  },
+  {
+   "material": "棉",
+   "tier": "T7.1",
+   "price": 1000
+  },
+  {
+   "material": "棉",
+   "tier": "T7.2",
+   "price": 8904
+  },
+  {
+   "material": "棉",
+   "tier": "T7.3",
+   "price": 51001
+  },
+  {
+   "material": "棉",
+   "tier": "T7.4",
+   "price": 0
+  },
+  {
+   "material": "棉",
+   "tier": "T8.0",
+   "price": 0
+  },
+  {
+   "material": "棉",
+   "tier": "T8.1",
+   "price": 0
+  },
+  {
+   "material": "棉",
+   "tier": "T8.2",
+   "price": 0
+  },
+  {
+   "material": "棉",
+   "tier": "T8.3",
+   "price": 0
+  },
+  {
+   "material": "棉",
+   "tier": "T8.4",
+   "price": 0
+  },
+  {
+   "material": "皮",
+   "tier": "T2.0",
+   "price": 249
+  },
+  {
+   "material": "皮",
+   "tier": "T3.0",
+   "price": 565
+  },
+  {
+   "material": "皮",
+   "tier": "T4.0",
+   "price": 474
+  },
+  {
+   "material": "皮",
+   "tier": "T4.1",
+   "price": 398
+  },
+  {
+   "material": "皮",
+   "tier": "T4.2",
+   "price": 852
+  },
+  {
+   "material": "皮",
+   "tier": "T4.3",
+   "price": 4667
+  },
+  {
+   "material": "皮",
+   "tier": "T4.4",
+   "price": 0
+  },
+  {
+   "material": "皮",
+   "tier": "T5.0",
+   "price": 501
+  },
+  {
+   "material": "皮",
+   "tier": "T5.1",
+   "price": 386
+  },
+  {
+   "material": "皮",
+   "tier": "T5.2",
+   "price": 687
+  },
+  {
+   "material": "皮",
+   "tier": "T5.3",
+   "price": 3084
+  },
+  {
+   "material": "皮",
+   "tier": "T5.4",
+   "price": 0
+  },
+  {
+   "material": "皮",
+   "tier": "T6.0",
+   "price": 708
+  },
+  {
+   "material": "皮",
+   "tier": "T6.1",
+   "price": 1950
+  },
+  {
+   "material": "皮",
+   "tier": "T6.2",
+   "price": 3351
+  },
+  {
+   "material": "皮",
+   "tier": "T6.3",
+   "price": 10736
+  },
+  {
+   "material": "皮",
+   "tier": "T6.4",
+   "price": 0
+  },
+  {
+   "material": "皮",
+   "tier": "T7.0",
+   "price": 4962
+  },
+  {
+   "material": "皮",
+   "tier": "T7.1",
+   "price": 3000
+  },
+  {
+   "material": "皮",
+   "tier": "T7.2",
+   "price": 6300
+  },
+  {
+   "material": "皮",
+   "tier": "T7.3",
+   "price": 45000
+  },
+  {
+   "material": "皮",
+   "tier": "T7.4",
+   "price": 0
+  },
+  {
+   "material": "皮",
+   "tier": "T8.0",
+   "price": 0
+  },
+  {
+   "material": "皮",
+   "tier": "T8.1",
+   "price": 0
+  },
+  {
+   "material": "皮",
+   "tier": "T8.2",
+   "price": 0
+  },
+  {
+   "material": "皮",
+   "tier": "T8.3",
+   "price": 0
+  },
+  {
+   "material": "皮",
+   "tier": "T8.4",
+   "price": 0
+  }
+ ],
+ "artifactPrices": [
+  {
+   "artifact_key": "斩春剑",
+   "series": "斩春剑",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "自然双剑",
+   "series": "自然双剑",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "暗夜大剑",
+   "series": "暗夜大剑",
+   "price_t4": 0,
+   "price_t5": 16000,
+   "price_t6": 50000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "誓约大剑",
+   "series": "誓约大剑",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "战斧",
+   "series": "战斧",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "长斧",
+   "series": "长斧",
+   "price_t4": 0,
+   "price_t5": 9500,
+   "price_t6": 40000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "开山斧",
+   "series": "开山斧",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "断罪斧",
+   "series": "断罪斧",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 15000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "机械锤杖",
+   "series": "机械锤杖",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "骨朵锤杖",
+   "series": "骨朵锤杖",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "玄铁金钉杖",
+   "series": "玄铁金钉杖",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "格里斯锤杖",
+   "series": "格里斯锤杖",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "斗棍",
+   "series": "斗棍",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "尖刺棍",
+   "series": "尖刺棍",
+   "price_t4": 0,
+   "price_t5": 5000,
+   "price_t6": 20000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "白骨棍",
+   "series": "白骨棍",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "金箍棒",
+   "series": "金箍棒",
+   "price_t4": 0,
+   "price_t5": 10000,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "重锤",
+   "series": "重锤",
+   "price_t4": 5600,
+   "price_t5": 10000,
+   "price_t6": 18800,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "机工钻锤",
+   "series": "机工钻锤",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "凋零之锤",
+   "series": "凋零之锤",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "骸骨锤",
+   "series": "骸骨锤",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 20000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "圆盾",
+   "series": "圆盾",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "圣灵剑盾",
+   "series": "圣灵剑盾",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "永夜之盾",
+   "series": "永夜之盾",
+   "price_t4": 0,
+   "price_t5": 20000,
+   "price_t6": 20000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "猎弓",
+   "series": "猎弓",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "长弓",
+   "series": "长弓",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "沉眠之弓",
+   "series": "沉眠之弓",
+   "price_t4": 50000,
+   "price_t5": 11000,
+   "price_t6": 60000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "金乌之弓",
+   "series": "金乌之弓",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 40000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "灵巧弩",
+   "series": "灵巧弩",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "霹雳短铳",
+   "series": "霹雳短铳",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "惊雷火铳",
+   "series": "惊雷火铳",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "匕首",
+   "series": "匕首",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "飞爪",
+   "series": "飞爪",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "追猎之刃",
+   "series": "追猎之刃",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 30000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "隐匿刀锋",
+   "series": "隐匿刀锋",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 30000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "长矛",
+   "series": "长矛",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "翼骑兵长矛",
+   "series": "翼骑兵长矛",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 12000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "方天画戟",
+   "series": "方天画戟",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "邪龙意志",
+   "series": "邪龙意志",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "火把",
+   "series": "火把",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "新月圣环",
+   "series": "新月圣环",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "黄泉之灯",
+   "series": "黄泉之灯",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "永恒日轮",
+   "series": "永恒日轮",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "熔岩手炮",
+   "series": "熔岩手炮",
+   "price_t4": 0,
+   "price_t5": 10000,
+   "price_t6": 150000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "龙息法杖",
+   "series": "龙息法杖",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 40000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "焚天魔羽",
+   "series": "焚天魔羽",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 35000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "时间沙漏",
+   "series": "时间沙漏",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "赛特权杖",
+   "series": "赛特权杖",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 17000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "万象罗盘",
+   "series": "万象罗盘",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 15000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "仁心法杖",
+   "series": "仁心法杖",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "天使审判",
+   "series": "天使审判",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 29000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "神圣禅杖",
+   "series": "神圣禅杖",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "恩赐法杖",
+   "series": "恩赐法杖",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 30000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "萤火法杖",
+   "series": "萤火法杖",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "藤蔓法杖",
+   "series": "藤蔓法杖",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "生命颂歌",
+   "series": "生命颂歌",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 7000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "荒原法杖",
+   "series": "荒原法杖",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 5000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "伏魔铃",
+   "series": "伏魔铃",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "法老之言",
+   "series": "法老之言",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "远征(铁)",
+   "series": "远征",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "北境(铁)",
+   "series": "北境",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "明光(铁)",
+   "series": "明光",
+   "price_t4": 20000,
+   "price_t5": 18000,
+   "price_t6": 70000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "机工(铁)",
+   "series": "机工",
+   "price_t4": 15500,
+   "price_t5": 9000,
+   "price_t6": 60000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "幽影(铁)",
+   "series": "幽影",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "蚀刻(铁)",
+   "series": "蚀刻",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "冰原狩猎(皮)",
+   "series": "冰原狩猎",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "高地疾风(皮)",
+   "series": "高地疾风",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "机工游侠(皮)",
+   "series": "机工游侠",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 20000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "流亡者(皮)",
+   "series": "流亡者",
+   "price_t4": 0,
+   "price_t5": 10000,
+   "price_t6": 12000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "沙漠之影(皮)",
+   "series": "沙漠之影",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 26000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "伏魔斗铠(皮)",
+   "series": "伏魔斗铠",
+   "price_t4": 30000,
+   "price_t5": 10000,
+   "price_t6": 300000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "灵蛇风衣(皮)",
+   "series": "灵蛇风衣",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 18000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "机工学士(棉)",
+   "series": "机工学士",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "福音术士(棉)",
+   "series": "福音术士",
+   "price_t4": 0,
+   "price_t5": 18000,
+   "price_t6": 33000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "圣贤隐士(棉)",
+   "series": "圣贤隐士",
+   "price_t4": 13000,
+   "price_t5": 10000,
+   "price_t6": 61000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "芦衣学士(棉)",
+   "series": "芦衣学士",
+   "price_t4": 32000,
+   "price_t5": 18800,
+   "price_t6": 48000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "大巫长袍(棉)",
+   "series": "大巫长袍",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 22000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "阴魂长袍(棉)",
+   "series": "阴魂长袍",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 40000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "智者长袍(棉)",
+   "series": "智者长袍",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 45000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "狂热猎手(棉)",
+   "series": "狂热猎手",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 11000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "普通披风",
+   "series": "普通披风",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "背包",
+   "series": "背包",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "狩猎披风",
+   "series": "狩猎披风",
+   "price_t4": 20000,
+   "price_t5": 17500,
+   "price_t6": 12500,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "赤阳披风",
+   "series": "赤阳披风",
+   "price_t4": 0,
+   "price_t5": 0,
+   "price_t6": 0,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "圣灵披风",
+   "series": "圣灵披风",
+   "price_t4": 235000,
+   "price_t5": 95000,
+   "price_t6": 85000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "雷霆披风",
+   "series": "雷霆披风",
+   "price_t4": 25000,
+   "price_t5": 80000,
+   "price_t6": 14000,
+   "price_t7": 0,
+   "price_t8": 0
+  },
+  {
+   "artifact_key": "教团披风",
+   "series": "教团披风",
+   "price_t4": 3300,
+   "price_t5": 10000,
+   "price_t6": 4000,
+   "price_t7": 0,
+   "price_t8": 0
+  }
+ ],
+ "settings": [
+  {
+   "key": "guild_markup",
+   "value": 0.3,
+   "description": "工会价格利润率（默认 30%，出售价=成本×(1+利润率)）"
+  },
+  {
+   "key": "reseller_markup",
+   "value": 0.55,
+   "description": "内部收售官对外报价利润率（默认 55%）"
+  },
+  {
+   "key": "market_markup",
+   "value": 0.65,
+   "description": "集市推荐上架价利润率（默认 65%，已含交易/创建费考量）"
+  }
+ ]
+}

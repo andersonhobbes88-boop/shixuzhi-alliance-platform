@@ -1,0 +1,16 @@
+{
+  "package": "万事屋联盟平台-code-lite-source-r6-20270102.zip",
+  "sha256": "d8cdfadd00f640af057f4a4b6dfc1d4e00ff13560cc0fb9346c0066cbebd41c6",
+  "bytes": 16374812,
+  "entries": 1361,
+  "base": "r5",
+  "added": [
+    "src/components/alliance/session-indicator.tsx",
+    "src/components/alliance/guide-desk.tsx",
+    "src/components/alliance/updates-desk.tsx",
+    "src/app/guide/page.tsx",
+    "src/app/updates/page.tsx"
+  ],
+  "reason": "修复 r5 包遗漏的会话指示器、指南和更新日志页面入口，确保可独立复现 Code Lite 当前线上版本。",
+  "createdAt": "2027-01-02T03:44:00+08:00"
+}

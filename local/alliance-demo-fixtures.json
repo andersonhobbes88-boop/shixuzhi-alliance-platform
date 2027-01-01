@@ -1,0 +1,132 @@
+{
+  "demoOnly": true,
+  "version": "2027-01-02",
+  "warning": "仅用于本地隔离演示，禁止用于生产环境。",
+  "accounts": [
+    {
+      "key": "admin",
+      "loginName": "demoadmin",
+      "password": "DemoOnly-Admin-2027",
+      "displayName": "演示管理员",
+      "role": "admin",
+      "guild": "万事屋核心组"
+    },
+    {
+      "key": "individual",
+      "loginName": "demouser",
+      "password": "DemoOnly-User-2027",
+      "displayName": "演示个人用户",
+      "role": "member",
+      "guild": "自由身"
+    },
+    {
+      "key": "provider",
+      "loginName": "demoprovider",
+      "password": "DemoOnly-Provider-2027",
+      "displayName": "演示服务人员",
+      "role": "member",
+      "guild": "自由服务者"
+    },
+    {
+      "key": "organization",
+      "loginName": "demoorg",
+      "password": "DemoOnly-Org-2027",
+      "displayName": "演示组织用户",
+      "role": "member",
+      "guild": "远征制造联盟"
+    }
+  ],
+  "orders": [
+    {
+      "id": "demo-order-wood-001",
+      "orderNo": "DEMO-WOOD-001",
+      "buyerKey": "organization",
+      "goodsSilver": 900000,
+      "serviceFeeBps": 300,
+      "serviceFeeSilver": 27000,
+      "serviceFeePoints": 3,
+      "settlementMethod": "points",
+      "silverDue": 900000,
+      "pointsDue": 30,
+      "status": "partially_assigned",
+      "allowMultipleProviders": true,
+      "maxProviders": 3,
+      "minClaimQuantity": 30,
+      "lines": [
+        { "itemName": "木材", "tier": "T6.2", "quantity": 100, "unitSilver": 9000 }
+      ],
+      "assignments": [
+        { "providerKey": "provider", "quantity": 30, "status": "accepted" },
+        { "providerKey": "provider", "quantity": 50, "status": "accepted" }
+      ]
+    },
+    {
+      "id": "demo-order-expedition-001",
+      "orderNo": "DEMO-EQUIP-001",
+      "buyerKey": "individual",
+      "goodsSilver": 250000,
+      "serviceFeeBps": 300,
+      "serviceFeeSilver": 7500,
+      "serviceFeePoints": 1,
+      "settlementMethod": "silver",
+      "silverDue": 257500,
+      "pointsDue": 0,
+      "status": "completed",
+      "allowMultipleProviders": false,
+      "maxProviders": 1,
+      "minClaimQuantity": 5,
+      "lines": [
+        { "itemName": "远征甲", "tier": "T6.2", "quantity": 5, "unitSilver": 50000 }
+      ],
+      "assignments": [
+        { "providerKey": "provider", "quantity": 5, "status": "delivered" }
+      ]
+    },
+    {
+      "id": "demo-order-ore-001",
+      "orderNo": "DEMO-ORE-001",
+      "buyerKey": "organization",
+      "goodsSilver": 480000,
+      "serviceFeeBps": 300,
+      "serviceFeeSilver": 14400,
+      "serviceFeePoints": 2,
+      "settlementMethod": "silver",
+      "silverDue": 494400,
+      "pointsDue": 0,
+      "status": "open",
+      "allowMultipleProviders": true,
+      "maxProviders": null,
+      "minClaimQuantity": 20,
+      "lines": [
+        { "itemName": "矿石", "tier": "T5.2", "quantity": 60, "unitSilver": 8000 }
+      ],
+      "assignments": []
+    }
+  ],
+  "ratings": [
+    {
+      "id": "demo-rating-001",
+      "orderId": "demo-order-expedition-001",
+      "raterKey": "individual",
+      "targetKey": "provider",
+      "targetRole": "provider",
+      "stars": 5,
+      "selectedTemplates": ["交付数量准确", "沟通及时", "交付效率高"]
+    },
+    {
+      "id": "demo-rating-002",
+      "orderId": "demo-order-expedition-001",
+      "raterKey": "provider",
+      "targetKey": "individual",
+      "targetRole": "requester",
+      "stars": 5,
+      "selectedTemplates": ["需求描述清晰", "确认及时", "结算按约完成"]
+    }
+  ],
+  "pointEntries": [
+    { "accountKey": "individual", "kind": "silver_exchange", "direction": "credit", "points": 120, "silverValue": 1200000, "sourceRef": "demo:silver:individual", "idempotencyKey": "demo:points:individual:credit", "memo": "演示个人用户充值银币换积分" },
+    { "accountKey": "provider", "kind": "material_exchange", "direction": "credit", "points": 80, "silverValue": 800000, "sourceRef": "demo:material:provider", "idempotencyKey": "demo:points:provider:credit", "memo": "演示服务人员材料兑换积分" },
+    { "accountKey": "organization", "kind": "material_exchange", "direction": "credit", "points": 600, "silverValue": 6000000, "sourceRef": "demo:material:organization", "idempotencyKey": "demo:points:organization:credit", "memo": "演示组织用户注入物资换积分" },
+    { "accountKey": "organization", "kind": "service_fee", "direction": "debit", "points": 30, "silverValue": 300000, "sourceRef": "order:demo-order-wood-001:service-fee", "idempotencyKey": "demo:points:organization:debit:wood", "memo": "演示多人采购服务费" }
+  ]
+}

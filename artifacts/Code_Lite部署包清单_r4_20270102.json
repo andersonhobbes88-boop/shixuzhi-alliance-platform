@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2027-01-01T17:50:00Z",
+  "projectId": "7725759640482365480",
+  "archive": "万事屋联盟平台-code-lite-source-r4-20270102.zip",
+  "archiveSha256": "0498e59f5da030531222fb021e57e516630750a077ef6f8fc77305a15e0883a3",
+  "fileCount": 1347,
+  "compressedBytes": 12226486,
+  "note": "r3 source package plus offline production catalog fallback and tools SSR guard",
+  "containsCredentials": false,
+  "updatedFiles": [
+    "local/ui-review.ps1",
+    "src/app/tools/page.tsx",
+    "src/lib/data/pricing.ts"
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "package_name": "失序之地万事屋联盟台 · 非敏感数据包",
+  "generated_at": "2027-01-02T00:37:55+08:00",
+  "generated_at_utc": "2027-01-01T16:37:55.421Z",
+  "source_environment": "product 正式库（只读导出）+ 仓库内置配置",
+  "read_only": true,
+  "privacy": {
+    "excluded": [
+      "账号、密码、密码哈希、敏感操作密码",
+      "API 密钥、Bearer Token、连接串、环境变量",
+      "会员/客户个人信息、余额、流水、订单、库存、回收单等业务隐私",
+      "app_settings 中的通知配置与敏感项（仅导出价格/开关类安全配置）",
+      "物品图标与装备图片的 base64 本体（仅保留 has_icon / has_image 标记）"
+    ],
+    "note": "本数据包不包含任何可直接登录、调用接口或定位数据库的凭据。"
+  },
+  "points_note": "当前项目与 product 库未发现独立「积分」字段或积分→银币换算配置；currency_config.json 中已明确标注，仅导出银币相关定价/回收/互转配置。",
+  "files": [
+    {
+      "file": "materials_catalog.csv",
+      "rows": 630,
+      "fields": [
+        "id",
+        "name",
+        "kind",
+        "part",
+        "tiers"
+      ],
+      "source": "src/lib/catalog/market-list.json",
+      "description": "材料目录（630 条：原材料/半成品/附魔石/神器）"
+    },
+    {
+      "file": "material_prices.csv",
+      "rows": 135,
+      "fields": [
+        "material",
+        "tier",
+        "price",
+        "updated_at"
+      ],
+      "source": "product.material_prices",
+      "description": "原材料当前价格表（5 材料系 × 27 档）"
+    },
+    {
+      "file": "artifact_prices.csv",
+      "rows": 83,
+      "fields": [
+        "artifact_key",
+        "series",
+        "price_t4",
+        "price_t5",
+        "price_t6",
+        "price_t7",
+        "price_t8",
+        "archived_at",
+        "updated_at"
+      ],
+      "source": "product.artifact_prices",
+      "description": "神器 T4~T8 价格与归档状态"
+    },
+    {
+      "file": "artifact_materials.csv",
+      "rows": 73,
+      "fields": [
+        "artifact_key",
+        "material_name",
+        "created_at",
+        "updated_at"
+      ],
+      "source": "product.artifact_materials",
+      "description": "神器配方键与材料原名映射"
+    },
+    {
+      "file": "material_markups.csv",
+      "rows": 14,
+      "fields": [
+        "material",
+        "tier_group",
+        "markup_pct",
+        "updated_at"
+      ],
+      "source": "product.material_markups",
+      "description": "半成品加成系数覆盖（后台可调）"
+    },
+    {
+      "file": "goods_items.csv",
+      "rows": 1413,
+      "fields": [
+        "id",
+        "cat1",
+        "cat2",
+        "raw",
+        "name",
+        "level",
+        "quality",
+        "source",
+        "sort",
+        "updated_at",
+        "has_icon"
+      ],
+      "source": "product.goods_items（剔除 icon_url）",
+      "description": "物品库全量非敏感字段（图标仅标记有无）"
+    },
+    {
+      "file": "equipment.csv",
+      "rows": 160,
+      "fields": [
+        "id",
+        "category",
+        "part",
+        "name",
+        "display_name",
+        "game_name",
+        "alias",
+        "material1",
+        "amount1",
+        "material2",
+        "amount2",
+        "artifact_key",
+        "artifact_amount",
+        "sort_order",
+        "has_image"
+      ],
+      "source": "product.equipment + src/lib/catalog/names.json（剔除 image_url）",
+      "description": "装备库与配方原料字段"
+    },
+    {
+      "file": "equipment_recipes.csv",
+      "rows": 160,
+      "fields": [
+        "equipment_id",
+        "category",
+        "part",
+        "name",
+        "display_name",
+        "game_name",
+        "material1",
+        "amount1",
+        "material2",
+        "amount2",
+        "artifact_key",
+        "artifact_name",
+        "artifact_amount",
+        "total_material_units",
+        "total_units_with_artifact",
+        "recipe_text",
+        "wangdi_eligible_tiers",
+        "wangdi_artifact"
+      ],
+      "source": "product.equipment + src/lib/catalog/wangdi.json + artifact-names.json",
+      "description": "装备制造配方与单件材料/神器消耗比例"
+    },
+    {
+      "file": "wangdi_craft_fees.csv",
+      "rows": 3780,
+      "fields": [
+        "equipment_display_name",
+        "equipment_game_name",
+        "tier",
+        "fee",
+        "eligible",
+        "artifact"
+      ],
+      "source": "src/lib/catalog/wangdi.json",
+      "description": "望帝第五版各装备各档加工费与可制造标记"
+    },
+    {
+      "file": "semi_finished_processing.csv",
+      "rows": 110,
+      "fields": [
+        "material",
+        "tier",
+        "pct",
+        "fee",
+        "current_tier",
+        "source"
+      ],
+      "source": "src/lib/catalog/processing.ts",
+      "description": "半成品加工参数（pct/fee）"
+    },
+    {
+      "file": "semi_finished_formulas.csv",
+      "rows": 135,
+      "fields": [
+        "material",
+        "tier",
+        "tier_group",
+        "has_formula",
+        "raw_mul",
+        "ref_mul",
+        "divisor",
+        "ref_tier",
+        "markup_pct_override",
+        "effective_divisor",
+        "formula_text",
+        "source"
+      ],
+      "source": "src/lib/calc/semi-finished.ts + product.material_markups",
+      "description": "半成品递推公式与原料/引用系数、生效除数"
+    },
+    {
+      "file": "wangdi_crafting.json",
+      "fields": [
+        "tiers",
+        "equipment",
+        "processing_ref",
+        "current_tiers"
+      ],
+      "source": "src/lib/catalog/wangdi.json + processing.ts",
+      "description": "望帝档位参数完整 JSON"
+    },
+    {
+      "file": "market_latest.csv",
+      "rows": 1450,
+      "fields": [
+        "city",
+        "tier",
+        "category",
+        "subcategory",
+        "game_name",
+        "level",
+        "enchant",
+        "quality",
+        "latest_observed_at",
+        "latest_ask",
+        "latest_bid",
+        "latest_avg24",
+        "latest_vol24",
+        "latest_avg28",
+        "latest_vol28",
+        "latest_status",
+        "updated_at"
+      ],
+      "source": "product.market_items",
+      "description": "全道具行情最新快照（只读）"
+    },
+    {
+      "file": "market_quotes.csv",
+      "rows": 1793,
+      "fields": [
+        "city",
+        "observed_at",
+        "ask",
+        "bid",
+        "avg24",
+        "vol24",
+        "avg28",
+        "vol28",
+        "status",
+        "source_line",
+        "source_row",
+        "game_name",
+        "level",
+        "enchant",
+        "quality",
+        "category",
+        "subcategory"
+      ],
+      "source": "product.market_quotes + market_items（只读）",
+      "description": "全道具行情历史明细（只读）"
+    },
+    {
+      "file": "price_field_descriptions.csv",
+      "rows": 104,
+      "fields": [
+        "dataset",
+        "field",
+        "type",
+        "meaning",
+        "unit",
+        "source",
+        "notes"
+      ],
+      "source": "仓库代码 + product 表结构",
+      "description": "全部价格/配方/货币字段说明"
+    },
+    {
+      "file": "member_levels.csv",
+      "rows": 4,
+      "fields": [
+        "id",
+        "name",
+        "markup",
+        "credit_limit",
+        "recharge_threshold",
+        "consume_threshold",
+        "is_default",
+        "in_promotion",
+        "active",
+        "sort_order",
+        "updated_at",
+        "has_icon"
+      ],
+      "source": "product.member_levels",
+      "description": "会员等级加成率与信用额度"
+    },
+    {
+      "file": "currency_config.json",
+      "fields": [
+        "currency",
+        "points",
+        "silver_rules",
+        "markup_settings",
+        "discount_conversion",
+        "recycle",
+        "market_settings",
+        "member_levels",
+        "app_settings_safe"
+      ],
+      "source": "product.member_levels / product.app_settings + src/lib/calc / src/lib/data",
+      "description": "积分/银币换算相关配置与说明（未发现独立积分配置）"
+    }
+  ]
+}

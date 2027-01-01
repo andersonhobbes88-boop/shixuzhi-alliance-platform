@@ -1,0 +1,41 @@
+{
+  "name": "原万事屋目录只读副本",
+  "mode": "asset",
+  "fingerprint": "ec6f81504b85ce1b81c09fe0705e67683fa3ac4ee8e394d08879d1d84e520091",
+  "files": [
+    {
+      "path": "assets/goods-seed.json",
+      "size": 2779559,
+      "modifiedAt": "2026-12-15T19:51:36.502Z",
+      "sha256": "02f68bfd62ee0dc491e2bb975380376e5f5f4e6ae358a39dfb32503e20b4a54c"
+    },
+    {
+      "path": "src/lib/catalog/market-list.json",
+      "size": 59896,
+      "modifiedAt": "2026-12-16T18:11:50.494Z",
+      "sha256": "6b6b7b0eb5f41002b76668c6abcee9d2fae2a2c6034a273da22b8af0ec74b430"
+    },
+    {
+      "path": "assets/equipment-icon-filled.xlsx",
+      "size": 1728428,
+      "modifiedAt": "2026-12-15T19:51:36.459Z",
+      "sha256": "a006bbb7228b5722437b1c2e6dcbadaf5f2ff9dfaf9325b1d722e7f78534862c"
+    },
+    {
+      "path": "local/catalog.json",
+      "size": 173612,
+      "modifiedAt": "2026-12-15T19:51:36.590Z",
+      "sha256": "86abbe205e7323e83eea1802e37e3903d8f51d326f3b90226f0b68147107217d"
+    }
+  ],
+  "remoteTables": [],
+  "summary": {
+    "materialCount": 635,
+    "equipmentCount": 152,
+    "imageCount": 162,
+    "priceCount": 840,
+    "materialWithImages": 10,
+    "equipmentWithImages": 152
+  },
+  "generatedAt": "2027-01-01T14:37:10.907Z"
+}

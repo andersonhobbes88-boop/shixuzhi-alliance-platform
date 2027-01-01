@@ -1,0 +1,10 @@
+{
+  "generatedAt": "2027-01-01T17:31:45Z",
+  "projectId": "7725759640482365480",
+  "archive": "万事屋联盟平台-code-lite-source-r3-20270102.zip",
+  "archiveSha256": "b1cf003b9929a2e9e40a51c171ea81a7fc3a7486a8440350734527f945533ded",
+  "fileCount": 1348,
+  "compressedBytes": 12227498,
+  "note": "r2 source package plus updated local/ui-review.ps1 entry; zip extraction uses final entry",
+  "containsCredentials": false
+}
