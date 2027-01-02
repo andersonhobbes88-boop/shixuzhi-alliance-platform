@@ -1,6 +1,7 @@
 import { createServer } from 'http';
 import { parse } from 'url';
 import next from 'next';
+import { startKookGatewayWorker, stopKookGatewayWorker } from './lib/alliance/kook-worker';
 
 const dev = process.env.COZE_PROJECT_ENV !== 'PROD';
 const hostname = process.env.HOSTNAME || 'localhost';
@@ -26,12 +27,26 @@ app.prepare()
       console.error(err);
       process.exit(1);
     });
+    const shutdown = async (signal: string) => {
+      console.log(`> Received ${signal}, stopping KOOK worker`);
+      await stopKookGatewayWorker();
+      server.close(() => process.exit(0));
+      setTimeout(() => process.exit(0), 5_000).unref();
+    };
+    process.once('SIGTERM', () => void shutdown('SIGTERM'));
+    process.once('SIGINT', () => void shutdown('SIGINT'));
     server.listen(port, () => {
       console.log(
         `> Server listening at http://${hostname}:${port} as ${
           dev ? 'development' : process.env.COZE_PROJECT_ENV
         }`,
       );
+      // KOOK is intentionally opt-in. A missing token leaves the web server
+      // healthy and exposes a safe diagnostic through /api/kook/bot-status.
+      if (process.env.KOOK_BOT_ENABLED === 'true') {
+        const started = startKookGatewayWorker();
+        console.log(`> KOOK gateway worker ${started ? 'started' : 'not started'}`);
+      }
     });
   })
   .catch(err => {
