@@ -8,4 +8,5 @@ for (const marker of ["gateway/index?compress=0", "Authorization: `Bot ${token}`
 }
 assert.ok(route.includes("tokenConfigured"), "status should expose only token presence");
 assert.ok(!route.includes("KOOK_BOT_TOKEN"), "status route must not read or expose token");
+assert.ok(!source.includes('import "server-only"'), "worker must stay compatible with Code Lite custom server bundling");
 console.log("KOOK worker static protocol assertions passed");

@@ -1,4 +1,4 @@
-import "server-only";
+/* Server-runtime worker. This module is only started by src/server.ts or API handlers. */
 
 /**
  * KOOK Gateway WebSocket worker.
