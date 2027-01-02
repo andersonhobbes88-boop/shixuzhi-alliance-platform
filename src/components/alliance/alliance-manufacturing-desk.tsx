@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { ArrowRight, BadgeCheck, Boxes, Calculator, Check, ChevronDown, Coins, Factory, Info, PackageCheck, Plus, RotateCcw, ShieldCheck, ShoppingBag, Sparkles } from "lucide-react";
 import type { Equipment, MarkupSettings } from "@/lib/calc/types";
 
-type DeskTab = "quote" | "request" | "loadout" | "recycle" | "market";
+export type DeskTab = "quote" | "request" | "loadout" | "recycle" | "market";
 
 const tabItems: Array<{ id: DeskTab; label: string; hint: string }> = [
   { id: "quote", label: "装备算价", hint: "按材料库生成报价" },
@@ -21,8 +21,8 @@ const materialSeed = [
   { name: "T5.3 皮革", unit: 520, amount: 4, source: "材料库 · 38 分钟前" },
 ];
 
-export function AllianceManufacturingDesk({ equipment, markups, canSeeCost }: { equipment: Equipment[]; markups: MarkupSettings; canSeeCost: boolean }) {
-  const [activeTab, setActiveTab] = useState<DeskTab>("quote");
+export function AllianceManufacturingDesk({ equipment, markups, canSeeCost, initialTab = "quote" }: { equipment: Equipment[]; markups: MarkupSettings; canSeeCost: boolean; initialTab?: DeskTab }) {
+  const [activeTab, setActiveTab] = useState<DeskTab>(initialTab);
   const [selectedId, setSelectedId] = useState(String(equipment[0]?.id ?? "demo"));
   const [quantity, setQuantity] = useState(1);
   const [multiProvider, setMultiProvider] = useState(true);

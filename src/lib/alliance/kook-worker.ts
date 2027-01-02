@@ -229,7 +229,24 @@ class KookGatewayWorker {
     }
     const signal = eventSignal(frame);
     if (signal === 1) {
-      const data = eventData(frame) as { heartbeat_interval?: number; session_id?: string } | undefined;
+      const data = eventData(frame) as {
+        code?: number | string;
+        heartbeat_interval?: number;
+        session_id?: string;
+      } | undefined;
+      // KOOK uses a non-zero code in the HELLO payload for token and
+      // handshake failures. Do not report a failed handshake as connected.
+      // Keep the error code only, since gateway error text is not needed for
+      // the public diagnostic and must never risk exposing credentials.
+      if (data && data.code !== undefined) {
+        const helloCode = Number(data.code);
+        if (!Number.isFinite(helloCode) || helloCode !== 0) {
+          this.failAndReconnect(
+            `KOOK Gateway HELLO 失败（code ${Number.isFinite(helloCode) ? helloCode : "unknown"}）`,
+          );
+          return;
+        }
+      }
       if (typeof data?.session_id === "string" && data.session_id) {
         this.sessionId = data.session_id;
         this.state.sessionId = data.session_id;

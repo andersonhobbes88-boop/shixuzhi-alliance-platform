@@ -3,7 +3,7 @@ import { getSession } from "@/lib/auth/admin";
 import { canSeeCost } from "@/lib/auth/cost-visibility";
 import type { Equipment, MarkupSettings } from "@/lib/calc/types";
 import { AllianceSidebar } from "@/components/alliance/alliance-sidebar";
-import { AllianceManufacturingDesk } from "@/components/alliance/alliance-manufacturing-desk";
+import { AllianceManufacturingDesk, type DeskTab } from "@/components/alliance/alliance-manufacturing-desk";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +32,23 @@ const DEMO_MARKUPS: MarkupSettings = {
   marketMarkup: 1,
 };
 
-export default async function ToolsPage() {
+type ToolsPageProps = { searchParams?: Promise<{ tab?: string | string[] }> };
+
+const tabMap: Record<string, DeskTab> = {
+  calc: "quote",
+  quote: "quote",
+  request: "request",
+  loadout: "loadout",
+  recycle: "recycle",
+  market: "market",
+  // “加工筹备”沿用制造申请工作流，避免旧链接落回默认报价页。
+  processing: "request",
+};
+
+export default async function ToolsPage({ searchParams }: ToolsPageProps) {
+  const params = await searchParams;
+  const rawTab = Array.isArray(params?.tab) ? params.tab[0] : params?.tab;
+  const initialTab = tabMap[rawTab ?? "calc"] ?? "quote";
   // 新站可以在没有 Coze/Supabase 环境变量时先打开界面，接入线上数据后会自动使用真实数据。
   let session = null;
   try {
@@ -51,5 +67,5 @@ export default async function ToolsPage() {
   } catch {
     // 保留可浏览的演示态，避免新站预览因尚未配置数据库而返回 500。
   }
-  return <div className="alliance-workspace-shell alliance-tools-shell"><AllianceSidebar active="/tools" /><div className="alliance-workspace-content"><AllianceManufacturingDesk equipment={equipment} markups={markups} canSeeCost={seeCost} /></div></div>;
+  return <div className="alliance-workspace-shell alliance-tools-shell"><AllianceSidebar active="/tools" /><div className="alliance-workspace-content"><AllianceManufacturingDesk equipment={equipment} markups={markups} canSeeCost={seeCost} initialTab={initialTab} /></div></div>;
 }
