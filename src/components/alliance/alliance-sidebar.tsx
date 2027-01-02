@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ChevronDown, ChevronRight, CircleHelp, Factory, Heart, Layers3, Menu, MessageCircle, PanelLeftClose, ScrollText, Shield, ShoppingBag, Sparkles, Star, Truck, UserRound, UsersRound } from "lucide-react";
 import { CityThemeSwitcher } from "@/components/theme/city-theme-switcher";
 
@@ -15,6 +16,7 @@ const groups: { title: string; icon: typeof ShoppingBag; links: [string, string]
 ];
 
 export function AllianceSidebar({ active, compact = false }: SidebarProps) {
+  const router = useRouter();
   const [collapsed, setCollapsed] = useState(compact);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [favorites, setFavorites] = useState<[string, string][]>([]);
@@ -94,6 +96,19 @@ export function AllianceSidebar({ active, compact = false }: SidebarProps) {
       : [...current, [label, href]]);
   };
 
+  const handleGroupClick = (groupTitle: string, visibleLinks: [string, string][]) => {
+    // 桌面收起态只有图标可见。点击分组图标时，先恢复完整侧栏，再进入首个可见工具。
+    // 移动端抽屉打开后已经是可操作的完整导航，不自动跳转，避免误触。
+    if (collapsed && !mobileOpen) {
+      setCollapsed(false);
+      setOpenGroups((current) => ({ ...current, [groupTitle]: true }));
+      const firstLink = visibleLinks[0];
+      if (firstLink) router.push(firstLink[1]);
+      return;
+    }
+    setOpenGroups((current) => ({ ...current, [groupTitle]: !current[groupTitle] }));
+  };
+
   return <>
   <aside className={`alliance-sidebar ${collapsed ? "is-collapsed" : ""} ${mobileOpen ? "is-mobile-open" : ""}`}>
     <div className="alliance-sidebar-head"><Link href="/" className="alliance-sidebar-brand"><span className="alliance-sidebar-emblem">万</span><span><strong>万事屋联盟台</strong><small>失序之地中立服务平台</small></span></Link><button type="button" className="alliance-sidebar-toggle" onClick={() => setCollapsed((value) => !value)} aria-label={collapsed ? "展开侧边栏" : "收起侧边栏"}>{collapsed ? <Menu className="size-4" /> : <PanelLeftClose className="size-4" />}</button></div>
@@ -101,7 +116,7 @@ export function AllianceSidebar({ active, compact = false }: SidebarProps) {
     <nav className="alliance-sidebar-nav" aria-label="联盟平台侧边导航">
       <Link href="/" onClick={closeMobileAfterNavigation} className={active === "home" ? "active sidebar-home" : "sidebar-home"}><Sparkles className="size-4" /><span>平台总览</span></Link>
       <div className="alliance-sidebar-favorites"><div><span>收藏</span><span className="alliance-sidebar-favorite-count">{favorites.length ? `${favorites.length} 项` : "未添加"}</span></div>{favorites.length ? <div className="alliance-sidebar-favorite-list">{favorites.map(([label, href]) => <div className="alliance-sidebar-favorite-row" key={`favorite-${label}-${href}`}><Link href={href} onClick={closeMobileAfterNavigation}><span>{label}</span></Link><button type="button" aria-label={`取消收藏 ${label}`} onClick={() => toggleFavorite(label, href)}><Star className="size-3.5" fill="currentColor" /></button></div>)}</div> : <p>在工具右侧点击星标，把常用页面固定在这里。</p>}</div>
-      {groups.map((group) => { const Icon = group.icon; const isOpen = openGroups[group.title]; const visibleLinks = group.title === "平台" ? (session.admin ? group.links : []) : group.links.filter(([, href]) => session.user || (!href.startsWith("/orders") && !href.startsWith("/profile"))); if (!visibleLinks.length) return null; return <section className="alliance-sidebar-group" key={group.title}><button type="button" aria-expanded={isOpen} onClick={() => setOpenGroups((current) => ({ ...current, [group.title]: !current[group.title] }))}><Icon className="size-4" /><span>{group.title}</span>{isOpen ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5" />}</button>{isOpen && <div className="alliance-sidebar-links">{visibleLinks.map(([label, href]) => { const route = href.split("?")[0]; const isActive = active === route; const isFavorite = favorites.some(([favoriteLabel, favoriteHref]) => favoriteLabel === label && favoriteHref === href); return <div className={`alliance-sidebar-link-row ${isActive ? "active" : ""}`} key={`${group.title}-${label}`}><Link href={href} onClick={closeMobileAfterNavigation}><span>{label}</span></Link><button type="button" className={`alliance-sidebar-star ${isFavorite ? "is-favorite" : ""}`} aria-label={isFavorite ? `取消收藏 ${label}` : `收藏 ${label}`} aria-pressed={isFavorite} onClick={() => toggleFavorite(label, href)}><Star className="size-3.5" fill={isFavorite ? "currentColor" : "none"} /></button></div>; })}</div>}</section>; })}
+      {groups.map((group) => { const Icon = group.icon; const isOpen = openGroups[group.title]; const visibleLinks = group.title === "平台" ? (session.admin ? group.links : []) : group.links.filter(([, href]) => session.user || (!href.startsWith("/orders") && !href.startsWith("/profile"))); if (!visibleLinks.length) return null; return <section className="alliance-sidebar-group" key={group.title}><button type="button" aria-expanded={isOpen} onClick={() => handleGroupClick(group.title, visibleLinks)}><Icon className="size-4" /><span>{group.title}</span>{isOpen ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5" />}</button>{isOpen && <div className="alliance-sidebar-links">{visibleLinks.map(([label, href]) => { const route = href.split("?")[0]; const isActive = active === route; const isFavorite = favorites.some(([favoriteLabel, favoriteHref]) => favoriteLabel === label && favoriteHref === href); return <div className={`alliance-sidebar-link-row ${isActive ? "active" : ""}`} key={`${group.title}-${label}`}><Link href={href} onClick={closeMobileAfterNavigation}><span>{label}</span></Link><button type="button" className={`alliance-sidebar-star ${isFavorite ? "is-favorite" : ""}`} aria-label={isFavorite ? `取消收藏 ${label}` : `收藏 ${label}`} aria-pressed={isFavorite} onClick={() => toggleFavorite(label, href)}><Star className="size-3.5" fill={isFavorite ? "currentColor" : "none"} /></button></div>; })}</div>}</section>; })}
       <div className="alliance-sidebar-help"><Link href="/guide"><CircleHelp className="size-4" /><span>指南与帮助</span></Link><Link href="/profile"><UserRound className="size-4" /><span>{session.user ? "身份与设置" : "登录与身份"}</span></Link></div>
     </nav>
     <div className="alliance-sidebar-foot">{session.admin && <Link href="/console" onClick={closeMobileAfterNavigation}><Shield className="size-4" /><span>管理入口</span></Link>}{session.user && !session.admin && <Link href="/account" onClick={closeMobileAfterNavigation}><Layers3 className="size-4" /><span>个人后台</span></Link>}{session.user && <Link href="/profile?tab=kook" onClick={closeMobileAfterNavigation}><MessageCircle className="size-4" /><span>KOOK 绑定</span></Link>}<Link href="/updates" onClick={closeMobileAfterNavigation}><ScrollText className="size-4" /><span>更新日志</span></Link><CityThemeSwitcher /></div>
