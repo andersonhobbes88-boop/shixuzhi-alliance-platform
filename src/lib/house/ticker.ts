@@ -162,7 +162,9 @@ export function importQuotes(old: Partial<Prices>, city: string, text: string, n
       review.push({ id: index[id] ? id : '未知', city, why: e instanceof Error ? e.message : '行格式有误' })
     }
   }
-  s.seen = [key, ...s.seen].slice(0, 128)
+  // 只有至少一条记录真正进入行情序列才记入批次指纹。
+  // 全部无价/待核的批次允许管理员修正源文件后重试，避免 count=0 后被永久锁死。
+  if (count > 0) s.seen = [key, ...s.seen].slice(0, 128)
   // A stale row cannot clear a newer review. Keep at most one reason per city and item.
   const untouched = new Set(review.filter((r) => r.why === '过期或重复采样').map((r) => r.id))
   const rejected = review.filter((r) => r.why !== '过期或重复采样')

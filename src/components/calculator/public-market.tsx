@@ -52,6 +52,7 @@ export function PublicMarket() {
   const [city, C] = useState(cities[0]),
     [data, D] = useState<Tape>(),
     [error, E] = useState(false),
+    [degraded, G] = useState(false),
     [query, Q] = useState(''),
     [kind, K] = useState(''),
     [tier, T] = useState(''),
@@ -61,9 +62,11 @@ export function PublicMarket() {
   useEffect(() => {
     const ac = new AbortController()
     E(false)
+    G(false)
     fetch('/api/bazaar', { signal: ac.signal, cache: 'no-store' })
       .then(async (r) => {
         if (!r.ok) throw Error()
+        G(r.headers.get('X-Alliance-Data-Degraded') === '1')
         D(await r.json())
       })
       .catch(() => {
@@ -167,6 +170,11 @@ export function PublicMarket() {
           </select>
         </div>
         <div className="text-[12px] leading-relaxed text-ink-2">
+          {degraded && (
+            <p role="status" className="mb-1 text-warning">
+              当前显示历史参考数据。采集数据库不可用或没有可用的新样本，页面报价不会直接用于后台同步。
+            </p>
+          )}
           {last && (
             <p>
               {expired(last) ? '历史采样' : '最近采样'} {dateCN(last.at)} · 已采集 {qs.length}/

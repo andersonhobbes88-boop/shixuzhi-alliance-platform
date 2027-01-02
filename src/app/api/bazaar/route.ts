@@ -13,8 +13,11 @@ import { read, commit, log, emptyRights } from '@/lib/house/store'
 import { ids, withArchive, status } from '@/lib/house/ticker'
 import { preview, apply, tick, upload } from '@/lib/house/sync'
 export const dynamic = 'force-dynamic'
-const send = (data: unknown, status = 200) =>
-  NextResponse.json(data, { status, headers: { 'Cache-Control': 'private, no-store' } })
+const send = (data: unknown, status = 200, extraHeaders?: Record<string, string>) =>
+  NextResponse.json(data, {
+    status,
+    headers: { 'Cache-Control': 'private, no-store', ...extraHeaders },
+  })
 const edit = () => requireAnyPermission([A.price, A.priceEdit])
 const view = () => requireAnyPermission([A.price, A.priceEdit, A.priceView, A.priceMarkupEdit])
 function denied(e: unknown) {
@@ -74,9 +77,24 @@ export async function GET(req: NextRequest) {
       return send(await preview(await read('market')))
     }
     check(!k || k === 'quotes', '未知查询')
+    let degraded = false
     const doc = await read('market')
       .then((x) => x.doc)
-      .catch(() => ({ data: {}, review: [] }))
+      .catch(() => {
+        degraded = true
+        return { data: {}, review: [] }
+      })
+    // 读到文档不等于读到可用行情。公共页面如果只有 archive 或超过 24 小时的
+    // 样本，必须显式标记降级，避免把历史参考数据伪装成实时盘查结果。
+    const freshCutoff = Date.now() - 86400000
+    const hasFreshSample = Object.values(doc.data ?? {}).some((cityData) =>
+      Object.values(cityData ?? {}).some((series) => {
+        const at = Array.isArray(series) ? series[0]?.at : undefined
+        return typeof at === 'string' && Number.isFinite(Date.parse(at)) && Date.parse(at) >= freshCutoff
+      }),
+    )
+    const degradedReason = degraded ? 'storage' : hasFreshSample ? '' : 'stale'
+    degraded = degraded || !hasFreshSample
     const tape: Tape = withArchive(doc)
     const result: Tape = {}
     for (const c of cities) {
@@ -97,7 +115,11 @@ export async function GET(req: NextRequest) {
         }))
       }
     }
-    return send(result)
+    return send(result, 200, {
+      'X-Alliance-Data-Source': degraded ? 'archive' : 'live',
+      'X-Alliance-Data-Degraded': degraded ? '1' : '0',
+      'X-Alliance-Data-Degraded-Reason': degradedReason,
+    })
   } catch (e) {
     return denied(e)
   }

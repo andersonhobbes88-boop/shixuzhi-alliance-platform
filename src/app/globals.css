@@ -1282,7 +1282,7 @@ img {
 .alliance-workspace { min-height: 100vh; }
 .workspace-header { background: rgba(24, 22, 22, .96); border-color: #3b3635; }
 .workspace-header-inner { max-width: none; padding: 0 26px; gap: 20px; }
-.workspace-menu-button { display: inline-grid; place-items: center; border: 0; background: transparent; color: #e8ddd5; }
+.workspace-menu-button { display: none; place-items: center; border: 0; background: transparent; color: #e8ddd5; }
 .workspace-title-mark { display: inline-flex; align-items: center; gap: 10px; min-width: 160px; color: #f4ece5; font-size: 13px; }
 .workspace-title-mark .market-brand-emblem { width: 30px; height: 30px; transform: none; border-radius: 7px; }
 .workspace-tool-search { width: min(420px, 42vw); height: 42px; display: inline-flex; align-items: center; gap: 8px; margin: 0 auto; padding: 0 13px; border: 1px solid #4b4140; border-radius: 8px; background: #171415; color: #f3eae3; font-size: 11px; }
@@ -1298,7 +1298,7 @@ img {
 .workspace-primary { background: #ffb55f; border-color: #ffb55f; color: #30231d; }
 .workspace-search { border-color: #65544e; background: #f4ece8; }
 .workspace-nav { display: none; }
-@media (max-width: 620px) { .alliance-workspace-shell .alliance-sidebar { display: none; }.workspace-main { padding: 26px 14px 34px; }.workspace-header-inner { padding: 0 14px; }.workspace-title-mark { min-width: auto; }.workspace-title-mark b { display: none; }.workspace-tool-search { width: 46px; overflow: hidden; padding: 0 14px; }.workspace-tool-search kbd { display: none; }.workspace-header-actions .market-server { display: none; } }
+@media (max-width: 620px) { .alliance-workspace-shell .alliance-sidebar { display: none; }.workspace-main { padding: 26px 14px 34px; }.workspace-header-inner { padding: 0 14px; }.workspace-menu-button { display: inline-grid; }.workspace-title-mark { min-width: auto; }.workspace-title-mark b { display: none; }.workspace-tool-search { width: 46px; overflow: hidden; padding: 0 14px; }.workspace-tool-search kbd { display: none; }.workspace-header-actions .market-server { display: none; } }
 
 /* The game-region label is informational only. Keep it out of every workspace
    header so the global header contains real actions only. */
