@@ -47,10 +47,10 @@ export function CityThemeSwitcher() {
   }, [open]);
 
   return <div className="alliance-city-theme" ref={rootRef}>
-    <button type="button" className="alliance-sidebar-action" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+    <button type="button" className="alliance-sidebar-action" aria-label="切换配色主题" title="切换配色主题" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
       <Palette className="size-4" /><span>配色主题</span>
     </button>
-    {open && <div className="alliance-city-theme-menu" role="menu" aria-label="配色主题">
+    {open && <div className="alliance-city-theme-menu" role="menu" aria-label="配色主题" onClick={(event) => event.stopPropagation()}>
       <div className="alliance-city-theme-menu-head"><span>配色主题</span><small>四座城域</small></div>
       {CITY_THEMES.map((item) => <button type="button" role="menuitemradio" aria-checked={theme === item.id} key={item.id} className={`alliance-city-theme-option ${theme === item.id ? "is-active" : ""}`} onClick={() => { applyCityTheme(item.id); setTheme(item.id); setOpen(false); }}>
         <i style={{ backgroundColor: item.swatch }} aria-hidden="true" /><span><b>{item.label}</b><small>{item.detail}</small></span>{theme === item.id && <Check className="size-4" />}

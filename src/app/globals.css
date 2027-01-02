@@ -1861,9 +1861,15 @@ button:hover, select:hover { border-color: var(--alliance-orange); }
 .alliance-market-content,
 .alliance-workspace-content {
   min-height: 0;
+  width: 0;
   height: 100dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+.alliance-market-hall,
+.alliance-workspace {
+  width: 100%;
+  min-width: 0;
 }
 .alliance-sidebar {
   flex: 0 0 248px;
@@ -1882,6 +1888,12 @@ button:hover, select:hover { border-color: var(--alliance-orange); }
 }
 .alliance-sidebar-foot {
   flex: 0 0 auto;
+}
+
+/* 主题菜单从侧栏底部向右展开。侧栏本身平时继续裁剪滚动内容，
+   只有菜单打开时临时允许浮层越过侧栏边界，避免收起状态点击后被裁掉。 */
+.alliance-sidebar:has(.alliance-city-theme-menu) {
+  overflow: visible;
 }
 
 /* 桌面侧栏已经可见，顶栏汉堡按钮只在移动端承担打开抽屉的职责。 */
@@ -2567,10 +2579,15 @@ html.dark .alliance-manufacturing-desk .manufacturing-field select option {
 .alliance-sidebar.is-collapsed .alliance-sidebar-action { justify-content: center; padding: 0; }
 .alliance-sidebar.is-collapsed .alliance-sidebar-action span { display: none; }
 .alliance-city-theme-menu {
-  position: absolute; z-index: 40; left: calc(100% + 10px); bottom: 0; width: 206px; padding: 8px;
+  position: absolute; z-index: 80; left: calc(100% + 10px); bottom: 0; width: 206px; padding: 8px;
   border: 1px solid var(--alliance-line); border-radius: 12px; background: var(--alliance-black);
   box-shadow: 0 18px 50px rgb(0 0 0 / 42%);
 }
+.alliance-sidebar.is-collapsed .alliance-city-theme-menu .alliance-city-theme-menu-head span,
+.alliance-sidebar.is-collapsed .alliance-city-theme-menu .alliance-city-theme-menu-head small,
+.alliance-sidebar.is-collapsed .alliance-city-theme-menu .alliance-city-theme-option > span,
+.alliance-sidebar.is-collapsed .alliance-city-theme-menu .alliance-city-theme-option > svg { display: block; }
+.alliance-sidebar.is-collapsed .alliance-city-theme-menu .alliance-city-theme-option > span { display: grid; }
 .alliance-city-theme-menu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 9px 7px; border-bottom: 1px solid var(--alliance-line-soft); color: var(--alliance-warm); font-size: 12px; font-weight: 700; }
 .alliance-city-theme-menu-head small { color: var(--alliance-muted); font-size: 10px; font-weight: 400; }
 .alliance-city-theme-option { display: flex; width: 100%; min-height: 42px; align-items: center; gap: 9px; margin-top: 4px; padding: 6px 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--alliance-warm-2); text-align: left; cursor: pointer; }
