@@ -3,6 +3,7 @@ import { z } from "zod";
 import { authenticate, setSessionCookie } from "@/lib/auth/admin";
 import { checkRateLimit, getClientIp, resetRateLimit } from "@/lib/auth/rate-limit";
 import { rejectCrossOriginRequest } from "@/lib/auth/request-security";
+import { readAuthJsonBody } from "@/lib/auth/request-body";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ const loginSchema = z.object({
     .trim()
     .min(1, "请输入用户名或会员名")
     .regex(/^[0-9A-Za-z\u4e00-\u9fa5]+$/, "登录账号不可包含符号或空格"),
-  password: z.string().min(1, "请输入密码").refine((p) => !/\s/.test(p), "密码不能包含空格"),
+  password: z.string().min(1, "请输入密码").max(64, "密码过长").refine((p) => !/\s/.test(p), "密码不能包含空格"),
   // 入口角色范围：admin 入口仅管理员，member 入口仅会员/散客注册账号
   scope: z.enum(["admin", "member"]).optional(),
 });
@@ -31,8 +32,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const body = (await request.json()) as unknown;
-    const parsed = loginSchema.safeParse(body);
+    const body = await readAuthJsonBody(request);
+    if (!body.ok) {
+      return NextResponse.json(
+        { error: body.status === 413 ? "请求体过大" : "请求参数不是有效 JSON" },
+        { status: body.status },
+      );
+    }
+    const parsed = loginSchema.safeParse(body.body);
     if (!parsed.success) {
       return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "参数不合法" }, { status: 400 });
     }

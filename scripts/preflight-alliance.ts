@@ -29,6 +29,14 @@ const kookConfigured = Boolean(process.env.KOOK_CLIENT_ID && process.env.KOOK_CL
 check("KOOK OAuth", kookConfigured || allowMissingExternal, kookConfigured ? "configured" : "waiting for KOOK credentials");
 check("Supabase runtime", Boolean(process.env.COZE_SUPABASE_URL && (process.env.COZE_SUPABASE_SERVICE_ROLE_KEY || process.env.COZE_SUPABASE_ANON_KEY)) || allowMissingExternal, process.env.COZE_SUPABASE_URL ? "configured" : "waiting for Coze environment variables");
 check("field encryption", Boolean(process.env.COZE_FIELD_ENC_KEY || process.env.COZE_SENSITIVE_SECRET || process.env.COZE_SUPABASE_SERVICE_ROLE_KEY) || allowMissingExternal, "server-side secret required for identity and KOOK ciphertext");
+const captchaConfigured = Boolean(process.env.COZE_CAPTCHA_SECRET || process.env.COZE_SENSITIVE_SECRET);
+check(
+  "captcha signing",
+  captchaConfigured || allowMissingExternal,
+  captchaConfigured
+    ? (process.env.COZE_CAPTCHA_SECRET ? "dedicated CAPTCHA secret configured" : "using COZE_SENSITIVE_SECRET compatibility fallback")
+    : "waiting for COZE_CAPTCHA_SECRET (or COZE_SENSITIVE_SECRET compatibility fallback)",
+);
 const isolatedMode = process.env.ALLIANCE_DB_MODE === "isolated";
 const modeAwareAuthFiles = [
   "src/lib/auth/admin.ts",

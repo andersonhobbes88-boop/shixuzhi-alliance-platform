@@ -33,6 +33,28 @@ assert.match(secret, /COZE_FIELD_ENC_KEY/);
 assert.match(secret, /COZE_SENSITIVE_SECRET/);
 assert.match(secret, /COZE_SUPABASE_SERVICE_ROLE_KEY/);
 
+const captcha = read("src/lib/auth/captcha.ts");
+assert.match(captcha, /COZE_CAPTCHA_SECRET/);
+assert.match(captcha, /NODE_ENV !== "production"/);
+assert.match(captcha, /CAPTCHA_TOKEN_VERSION/);
+assert.match(captcha, /bindIp/);
+assert.match(captcha, /CAPTCHA_MAX_TOKEN_LENGTH/);
+assert.match(captcha, /consumedIds/);
+const captchaRoute = read("src/app/api/auth/captcha/route.ts");
+assert.match(captchaRoute, /rejectCrossOriginRequest\(request\)/);
+assert.match(captchaRoute, /Cache-Control.*no-store/);
+assert.match(captchaRoute, /Retry-After/);
+const registerRoute = read("src/app/api/auth/register/route.ts");
+assert.match(registerRoute, /captchaContext/);
+assert.match(registerRoute, /verifyCaptchaToken\(parsed\.data\.captchaToken, captchaContext\)/);
+assert.match(registerRoute, /consumeCaptchaToken\(parsed\.data\.captchaToken, captchaContext\)/);
+const requestBody = read("src/lib/auth/request-body.ts");
+assert.match(requestBody, /MAX_AUTH_BODY_BYTES/);
+assert.match(requestBody, /arrayBuffer/);
+const loginRoute = read("src/app/api/auth/login/route.ts");
+assert.match(loginRoute, /readAuthJsonBody\(request\)/);
+assert.match(loginRoute, /密码过长/);
+
 const kook = read("src/lib/alliance/kook.ts");
 assert.match(kook, /OAuth token 过期/);
 assert.match(kook, /24 \* 60 \* 60 \* 1000/);

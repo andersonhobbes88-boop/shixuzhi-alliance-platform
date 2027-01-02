@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAllianceCatalog, listAllianceMaterials, listAlliancePrices } from "@/lib/alliance/catalog";
+import { allianceBuildInfo } from "@/lib/build-info";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,7 @@ export async function GET() {
         historical: Boolean(item.metadata?.historical),
       };
     });
-    return NextResponse.json({
+    const response = NextResponse.json({
       data: {
         rows,
         counts: {
@@ -33,8 +34,13 @@ export async function GET() {
         generatedAt: catalog.generatedAt,
         sourceMode: catalog.source.mode,
         sourceName: "原万事屋联盟目录快照",
+        build: allianceBuildInfo,
       },
     });
+    response.headers.set("Cache-Control", "no-store");
+    response.headers.set("X-Alliance-Build-Commit", allianceBuildInfo.commit);
+    response.headers.set("X-Alliance-Data-Source", catalog.source.mode);
+    return response;
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "读取联盟首页数据失败" }, { status: 503 });
   }

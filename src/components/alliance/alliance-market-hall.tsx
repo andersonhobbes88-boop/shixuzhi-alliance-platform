@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, Bell, Boxes, Calculator, Coins, Factory, Image as ImageIcon, Menu, Search, ShieldCheck, ShoppingBag, Truck, X } from "lucide-react";
+import { ArrowRight, Bell, Boxes, Calculator, Coins, Factory, Image as ImageIcon, Menu, Search, ShieldCheck, ShoppingBag, Truck, Users, X } from "lucide-react";
 import { AllianceSidebar } from "@/components/alliance/alliance-sidebar";
 import { SessionIndicator } from "@/components/alliance/session-indicator";
 
@@ -18,9 +18,9 @@ const toolCards = [
 export function AllianceMarketHall() {
   const [query, setQuery] = useState("");
   const [marketRows, setMarketRows] = useState<MarketRow[]>([]);
-  const [catalogCounts, setCatalogCounts] = useState({ materials: 0, equipment: 0, prices: 0 });
   const [catalogSource, setCatalogSource] = useState("等待目录同步");
   const [catalogGeneratedAt, setCatalogGeneratedAt] = useState<string | null>(null);
+  const [platformStats, setPlatformStats] = useState({ verifiedUsers: null as number | null, serviceOrders: null as number | null, pointsPool: null as number | null, available: false });
   const [commandOpen, setCommandOpen] = useState(false);
   const [activityOpen, setActivityOpen] = useState(false);
   useEffect(() => {
@@ -30,11 +30,22 @@ export function AllianceMarketHall() {
       .then((payload) => {
         if (!active || !payload?.data) return;
         setMarketRows(Array.isArray(payload.data.rows) ? payload.data.rows : []);
-        setCatalogCounts(payload.data.counts || { materials: 0, equipment: 0, prices: 0 });
         setCatalogSource(payload.data.sourceName || "联盟目录快照");
         setCatalogGeneratedAt(payload.data.generatedAt || null);
       })
       .catch(() => { if (active) setCatalogSource("目录暂时不可用"); });
+    fetch("/api/alliance/platform-stats", { cache: "no-store" })
+      .then((response) => response.json().catch(() => null).then((payload) => ({ response, payload })))
+      .then(({ response, payload }) => {
+        if (!active || !payload?.data) return;
+        setPlatformStats({
+          verifiedUsers: Number.isFinite(Number(payload.data.verifiedUsers)) ? Number(payload.data.verifiedUsers) : null,
+          serviceOrders: Number.isFinite(Number(payload.data.serviceOrders)) ? Number(payload.data.serviceOrders) : null,
+          pointsPool: Number.isFinite(Number(payload.data.pointsPool)) ? Number(payload.data.pointsPool) : null,
+          available: response.ok && payload.data.available === true,
+        });
+      })
+      .catch(() => { /* unavailable is rendered explicitly below */ });
     return () => { active = false; };
   }, []);
   const filtered = useMemo(() => {
@@ -87,9 +98,9 @@ export function AllianceMarketHall() {
           </form>
           <div className="market-suggestions"><span>试试</span><button type="button" onClick={() => setQuery("T6.2 铁锭")}>T6.2 铁锭</button><button type="button" onClick={() => setQuery("T5.3 斩春剑")}>T5.3 斩春剑</button><button type="button" onClick={() => setQuery("远征运输护航")}>远征运输护航</button></div>
           <section className="market-stats" aria-label="平台统计">
-            <Stat icon={<Boxes className="size-4" />} label="材料目录" value={catalogCounts.materials.toLocaleString()} />
-            <Stat icon={<ShieldCheck className="size-4" />} label="装备目录" value={catalogCounts.equipment.toLocaleString()} />
-            <Stat icon={<Coins className="size-4" />} label="价格样本" value={catalogCounts.prices.toLocaleString()} />
+            <Stat icon={<Users className="size-4" />} label="已核验用户" value={formatPlatformStat(platformStats.verifiedUsers)} />
+            <Stat icon={<ShoppingBag className="size-4" />} label="累计服务订单" value={formatPlatformStat(platformStats.serviceOrders)} />
+            <Stat icon={<Coins className="size-4" />} label="积分池积分" value={formatPlatformStat(platformStats.pointsPool)} />
           </section>
         </section>
 
@@ -124,6 +135,10 @@ function Stat({ icon, label, value }: { icon: ReactNode; label: string; value: s
   return <div className="market-stat"><span>{icon}</span><div><small>{label}</small><strong>{value}</strong></div></div>;
 }
 
+function formatPlatformStat(value: number | null) {
+  return value == null ? "待同步" : value.toLocaleString("zh-CN");
+}
+
 function Category({ href, icon, title, detail }: { href: string; icon: ReactNode; title: string; detail: string }) {
   return <Link href={href} className="market-category"><span>{icon}</span><div><strong>{title}</strong><small>{detail}</small></div><ArrowRight className="size-4" /></Link>;
 }
@@ -131,5 +146,4 @@ function Category({ href, icon, title, detail }: { href: string; icon: ReactNode
 function CommandLink({ href, title, detail, onChoose }: { href: string; title: string; detail: string; onChoose: () => void }) {
   return <Link href={href} className="market-command-row" onClick={onChoose}><span><strong>{title}</strong><small>{detail}</small></span><ArrowRight className="size-3.5" /></Link>;
 }
-
 

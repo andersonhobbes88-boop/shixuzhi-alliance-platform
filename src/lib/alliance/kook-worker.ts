@@ -59,8 +59,18 @@ function safeError(error: unknown) {
 
 function getWebSocketCtor(): WebSocketCtor {
   const ctor = (globalThis as unknown as { WebSocket?: WebSocketCtor }).WebSocket;
-  if (!ctor) throw new Error("当前 Node 运行时没有可用的 WebSocket API");
-  return ctor;
+  // Code Lite may run Node 20, where the global client is not guaranteed to be
+  // enabled. Keep a bundled ws fallback so the worker does not silently stay
+  // offline when the runtime lacks global WebSocket.
+  if (ctor) return ctor;
+  try {
+    const requireFn = Function("return require")() as (name: string) => { WebSocket?: WebSocketCtor; default?: WebSocketCtor } | WebSocketCtor;
+    const moduleValue = requireFn("ws");
+    if (typeof moduleValue === "function") return moduleValue as WebSocketCtor;
+    return (moduleValue.WebSocket || moduleValue.default) as WebSocketCtor;
+  } catch {
+    throw new Error("当前 Node 运行时没有可用的 WebSocket API 或 ws 依赖");
+  }
 }
 
 function gatewayUrl(base: string) {

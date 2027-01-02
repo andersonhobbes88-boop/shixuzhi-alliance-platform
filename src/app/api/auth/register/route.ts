@@ -10,6 +10,7 @@ import { getCurrentAgreement } from "@/lib/data/agreements";
 import { rejectCrossOriginRequest } from "@/lib/auth/request-security";
 import { hashPassword } from "@/lib/auth/admin";
 import { isAllianceIsolatedMode } from "@/lib/auth/db-mode";
+import { readAuthJsonBody } from "@/lib/auth/request-body";
 
 export const dynamic = "force-dynamic";
 
@@ -159,7 +160,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const parsed = registerSchema.safeParse(await request.json());
+    const body = await readAuthJsonBody(request);
+    if (!body.ok) {
+      return NextResponse.json(
+        { error: body.status === 413 ? "请求体过大" : "请求参数不是有效 JSON" },
+        { status: body.status },
+      );
+    }
+    const parsed = registerSchema.safeParse(body.body);
     if (!parsed.success) {
       const issue = parsed.error.issues[0];
       return NextResponse.json({ error: issue?.message ?? "参数不合法" }, { status: 400 });
@@ -169,12 +177,13 @@ export async function POST(request: NextRequest) {
     if(register.version!==parsed.data.registerVersion||privacy.version!==parsed.data.privacyVersion)return NextResponse.json({error:"协议有更新，请刷新并重新阅读确认"},{status:409})
 
     // 滑动验证：签名/时效校验（单次使用在校验通过、即将建号前消耗，避免改个昵称重试就要重新滑）
-    if (!verifyCaptchaToken(parsed.data.captchaToken)) {
+    const captchaContext = { ip };
+    if (!verifyCaptchaToken(parsed.data.captchaToken, captchaContext)) {
       return NextResponse.json({ error: "滑动验证无效或已过期，请重新完成验证" }, { status: 400 });
     }
 
     // 校验通过后立即消耗一次性验证 token。独立联盟分支必须在任何旧表读取之前结束。
-    if (!consumeCaptchaToken(parsed.data.captchaToken)) {
+    if (!consumeCaptchaToken(parsed.data.captchaToken, captchaContext)) {
       return NextResponse.json({ error: "滑动验证已被使用，请重新完成验证" }, { status: 400 });
     }
     if (isAllianceIsolatedMode()) {
