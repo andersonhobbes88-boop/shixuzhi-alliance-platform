@@ -2308,6 +2308,25 @@ html[data-city-theme="geli"] .alliance-market-hall { --alliance-hero-image: url(
 .manufacturing-field { position: relative; display: grid; gap: 8px; margin-bottom: 16px; }
 .manufacturing-field > span { color: var(--alliance-muted); font-size: 11px; }
 .manufacturing-field input, .manufacturing-field select { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid var(--alliance-line); border-radius: 10px; background: var(--alliance-black); color: var(--alliance-warm); font-size: 13px; outline: none; }
+/* 制造工作台下拉框不再继承旧的深蓝 select 令牌，也移除原生箭头与自绘箭头叠加。 */
+.alliance-manufacturing-desk .manufacturing-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+  background-color: var(--alliance-black) !important;
+  background-image: none !important;
+  color: var(--alliance-warm) !important;
+  color-scheme: dark;
+}
+html.dark .alliance-manufacturing-desk .manufacturing-field select,
+html.dark .alliance-manufacturing-desk .manufacturing-field select option {
+  background-color: var(--alliance-black) !important;
+  color: var(--alliance-warm) !important;
+}
+.alliance-manufacturing-desk .manufacturing-field select option {
+  background-color: var(--alliance-panel) !important;
+  color: var(--alliance-warm) !important;
+}
 .manufacturing-field input:focus, .manufacturing-field select:focus { border-color: var(--alliance-orange); box-shadow: 0 0 0 3px rgba(216, 143, 53, .12); }
 .manufacturing-select-icon { position: absolute; right: 14px; bottom: 15px; pointer-events: none; color: var(--alliance-muted); }
 .manufacturing-inline-note { display: flex; align-items: flex-start; gap: 8px; margin: 13px 0 20px; padding: 11px 13px; border: 1px solid rgba(216, 143, 53, .28); border-radius: 10px; background: rgba(216, 143, 53, .06); color: var(--alliance-muted); font-size: 11px; line-height: 1.55; }

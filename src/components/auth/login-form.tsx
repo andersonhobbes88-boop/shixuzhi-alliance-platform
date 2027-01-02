@@ -402,7 +402,12 @@ export function LoginForm({ initialMode }: { initialMode?: Mode } = {}) {
     <div className="card alliance-auth-card w-full max-w-sm p-7">
       <div className="mb-6 text-center">
         <h1 className="text-[22px] font-semibold tracking-tight">{mode === "login" ? "登录" : "注册会员"}</h1>
-        <img className="mx-auto mt-3 h-8 w-auto object-contain" src="/brand-logo.png" alt="万事屋"/>
+        <div className="mx-auto mt-3 inline-flex items-center gap-2 text-left">
+          {/* 使用联盟站当前图标与全称，避免认证页回落到旧交易站的纯文字品牌图。 */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="h-8 w-8 rounded-lg object-contain" src="/icon.png" alt="万事屋联盟台图标" />
+          <span className="text-[15px] font-semibold tracking-wide text-ink">万事屋联盟台</span>
+        </div>
       </div>
 
       {mode === "login" ? (

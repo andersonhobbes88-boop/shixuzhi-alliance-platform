@@ -51,7 +51,7 @@ export function AdminLoginForm({ redirectTo = "/admin" }: { redirectTo?: string 
           <ShieldCheck className="h-6 w-6" />
         </div>
         <h1 className="text-[22px] font-semibold tracking-tight">管理员登录</h1>
-        <p className="mt-1 text-[13px] text-ink-3">万事屋 · 后台管理</p>
+        <p className="mt-1 text-[13px] text-ink-3">万事屋联盟台 · 管理后台</p>
       </div>
 
       <form onSubmit={submitLogin} className="space-y-4">
