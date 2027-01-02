@@ -1391,6 +1391,9 @@ img {
   --alliance-panel: var(--city-wangdi-panel);
   --alliance-panel-2: #24332f;
   --alliance-panel-3: #2d4039;
+  --alliance-warm: #edf4ee;
+  --alliance-warm-2: #c2d7ca;
+  --alliance-muted: #9bb5a8;
   --alliance-line: var(--city-wangdi-line);
   --alliance-line-soft: #293f38;
   --alliance-orange: var(--city-wangdi-accent);
@@ -1403,6 +1406,9 @@ img {
   --alliance-panel: var(--city-danfeng-panel);
   --alliance-panel-2: #382423;
   --alliance-panel-3: #472c2a;
+  --alliance-warm: #f7ece8;
+  --alliance-warm-2: #dfc1b9;
+  --alliance-muted: #b99891;
   --alliance-line: var(--city-danfeng-line);
   --alliance-line-soft: #422927;
   --alliance-orange: var(--city-danfeng-accent);
@@ -1415,6 +1421,9 @@ img {
   --alliance-panel: var(--city-geli-panel);
   --alliance-panel-2: #253141;
   --alliance-panel-3: #2e3c50;
+  --alliance-warm: #eef3fb;
+  --alliance-warm-2: #c2cfe1;
+  --alliance-muted: #9aaac0;
   --alliance-line: var(--city-geli-line);
   --alliance-line-soft: #2b394d;
   --alliance-orange: var(--city-geli-accent);
@@ -1913,9 +1922,9 @@ button:hover, select:hover { border-color: var(--alliance-orange); }
   --alliance-mark-image: none;
   user-select: text;
 }
-.alliance-market-hall[data-city-theme="wangdi"] { --alliance-hero-image: url('/assets/hero-atum-generated-v1.png'); }
-.alliance-market-hall[data-city-theme="danfeng"] { --alliance-hero-image: url('/assets/hero-atum-generated-v1.png'); }
-.alliance-market-hall[data-city-theme="geli"] { --alliance-hero-image: url('/assets/hero-atum-generated-v1.png'); }
+html[data-city-theme="wangdi"] .alliance-market-hall { --alliance-hero-image: url('/assets/hero-wangdi-generated-v1.png'); }
+html[data-city-theme="danfeng"] .alliance-market-hall { --alliance-hero-image: url('/assets/hero-danfeng-generated-v1.png'); }
+html[data-city-theme="geli"] .alliance-market-hall { --alliance-hero-image: url('/assets/hero-geli-generated-v1.png'); }
 .market-hero {
   background-image: linear-gradient(90deg, rgb(15 14 12 / 96%) 0%, rgb(15 14 12 / 82%) 42%, rgb(15 14 12 / 28%) 100%), var(--alliance-hero-image) !important;
   background-position: center;
@@ -2487,4 +2496,76 @@ button:hover, select:hover { border-color: var(--alliance-orange); }
   .update-version { width: fit-content; }
   .update-entry-head { align-items: flex-start; flex-direction: column; gap: 5px; }
 }
+
+/* 城域主题切换器与主题化壳层。四套主题共用同一信息层级，只替换令牌和首页场景。 */
+.alliance-market-shell,
+.alliance-workspace-shell { background: var(--alliance-bg) !important; }
+.alliance-sidebar {
+  background: var(--alliance-black) !important;
+  border-color: var(--alliance-line) !important;
+  color: var(--alliance-warm) !important;
+}
+.alliance-sidebar-head,
+.alliance-sidebar-favorites,
+.alliance-sidebar-help,
+.alliance-sidebar-foot { border-color: var(--alliance-line) !important; }
+.alliance-sidebar-brand,
+.alliance-sidebar-nav > a,
+.alliance-sidebar-group > button,
+.alliance-sidebar-help a,
+.alliance-sidebar-foot a { color: var(--alliance-warm-2) !important; }
+.alliance-sidebar-brand strong,
+.alliance-sidebar-subscribe b,
+.alliance-sidebar-favorites div,
+.alliance-sidebar-group > button,
+.alliance-sidebar-help a:hover,
+.alliance-sidebar-foot a:hover { color: var(--alliance-warm) !important; }
+.alliance-sidebar-brand small,
+.alliance-sidebar-subscribe small,
+.alliance-sidebar-favorites p { color: var(--alliance-muted) !important; }
+.alliance-sidebar-emblem { border-color: var(--alliance-orange) !important; color: var(--alliance-orange-strong) !important; }
+.alliance-sidebar-subscribe { background: var(--alliance-panel) !important; color: var(--alliance-orange-strong) !important; }
+.alliance-sidebar-subscribe i { background: var(--alliance-orange-strong) !important; color: var(--alliance-black) !important; }
+.alliance-sidebar-nav > a:hover,
+.alliance-sidebar-nav > a.active,
+.alliance-sidebar-help a:hover,
+.alliance-sidebar-foot a:hover { background: var(--alliance-panel-2) !important; color: var(--alliance-orange-strong) !important; }
+.alliance-sidebar-group > button:hover,
+.alliance-sidebar-links a:hover,
+.alliance-sidebar-links a.active,
+.alliance-sidebar-favorites a,
+.alliance-sidebar-favorite-count { color: var(--alliance-orange-strong) !important; }
+.alliance-sidebar-links a { color: var(--alliance-muted) !important; }
+.alliance-sidebar-group > button svg:last-child { color: var(--alliance-muted); }
+.alliance-sidebar-star { color: var(--alliance-muted) !important; }
+.alliance-sidebar-star.is-favorite { color: var(--alliance-orange-strong) !important; }
+.alliance-city-theme { position: relative; }
+.alliance-sidebar-action {
+  display: flex; width: 100%; min-height: 39px; align-items: center; gap: 11px; padding: 0 11px;
+  border: 0; background: transparent; color: var(--alliance-warm-2); font-size: 12px; text-align: left; cursor: pointer;
+}
+.alliance-sidebar-action:hover { border-radius: 6px; background: var(--alliance-panel-2); color: var(--alliance-orange-strong); }
+.alliance-sidebar.is-collapsed .alliance-sidebar-action { justify-content: center; padding: 0; }
+.alliance-sidebar.is-collapsed .alliance-sidebar-action span { display: none; }
+.alliance-city-theme-menu {
+  position: absolute; z-index: 40; left: calc(100% + 10px); bottom: 0; width: 206px; padding: 8px;
+  border: 1px solid var(--alliance-line); border-radius: 12px; background: var(--alliance-black);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 42%);
+}
+.alliance-city-theme-menu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 9px 7px; border-bottom: 1px solid var(--alliance-line-soft); color: var(--alliance-warm); font-size: 12px; font-weight: 700; }
+.alliance-city-theme-menu-head small { color: var(--alliance-muted); font-size: 10px; font-weight: 400; }
+.alliance-city-theme-option { display: flex; width: 100%; min-height: 42px; align-items: center; gap: 9px; margin-top: 4px; padding: 6px 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--alliance-warm-2); text-align: left; cursor: pointer; }
+.alliance-city-theme-option:hover,
+.alliance-city-theme-option.is-active { border-color: var(--alliance-line); background: var(--alliance-panel-2); color: var(--alliance-warm); }
+.alliance-city-theme-option > i { width: 17px; height: 17px; flex: none; border: 2px solid var(--alliance-black); border-radius: 50%; box-shadow: 0 0 0 1px currentColor; }
+.alliance-city-theme-option > span { display: grid; min-width: 0; flex: 1; gap: 2px; }
+.alliance-city-theme-option b { font-size: 12px; font-weight: 600; }
+.alliance-city-theme-option small { color: var(--alliance-muted); font-size: 10px; }
+.alliance-city-theme-option > svg { color: var(--alliance-orange-strong); }
+
+/* 主题图像与遮罩跟随城域变化，左侧始终保留标题安全区。 */
+.alliance-market-hall .market-hero-bg {
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--alliance-black) 98%, transparent) 0%, color-mix(in srgb, var(--alliance-black) 91%, transparent) 34%, color-mix(in srgb, var(--alliance-black) 64%, transparent) 58%, color-mix(in srgb, var(--alliance-black) 18%, transparent) 100%), var(--alliance-hero-image) !important;
+}
+.alliance-market-hall .market-hero { background-color: var(--alliance-black) !important; }
 

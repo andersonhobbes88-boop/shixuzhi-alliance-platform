@@ -66,7 +66,7 @@ export const viewport: Viewport = {
 };
 
 /** 服务端 <html> 直接携带 dark（全局默认黑夜）；脚本按用户记忆双向同步——仅显式选过 light 才回亮色 */
-const THEME_BOOT_SCRIPT = `try{var t=localStorage.getItem("guild_theme");document.documentElement.classList.toggle("dark",t!=="light")}catch(e){}`;
+const THEME_BOOT_SCRIPT = `try{var t=localStorage.getItem("guild_theme");document.documentElement.classList.toggle("dark",t!=="light");var c=localStorage.getItem("alliance:city-theme");if(["atum","wangdi","danfeng","geli"].indexOf(c)>=0)document.documentElement.setAttribute("data-city-theme",c);else document.documentElement.setAttribute("data-city-theme","atum")}catch(e){document.documentElement.setAttribute("data-city-theme","atum")}`;
 
 export default async function RootLayout({
   children,
