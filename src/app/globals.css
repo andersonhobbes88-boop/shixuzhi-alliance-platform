@@ -1923,8 +1923,8 @@ button:hover, select:hover { border-color: var(--alliance-orange); }
   user-select: text;
 }
 html[data-city-theme="wangdi"] .alliance-market-hall { --alliance-hero-image: url('/assets/hero-wangdi-generated-v1.png'); }
-html[data-city-theme="danfeng"] .alliance-market-hall { --alliance-hero-image: url('/assets/hero-danfeng-generated-v1.png'); }
-html[data-city-theme="geli"] .alliance-market-hall { --alliance-hero-image: url('/assets/hero-geli-generated-v1.png'); }
+html[data-city-theme="danfeng"] .alliance-market-hall { --alliance-hero-image: url('/assets/hero-danfeng-generated-v2.png'); }
+html[data-city-theme="geli"] .alliance-market-hall { --alliance-hero-image: url('/assets/hero-geli-generated-v5.png'); }
 .market-hero {
   background-image: linear-gradient(90deg, rgb(15 14 12 / 96%) 0%, rgb(15 14 12 / 82%) 42%, rgb(15 14 12 / 28%) 100%), var(--alliance-hero-image) !important;
   background-position: center;
@@ -2568,4 +2568,3 @@ html[data-city-theme="geli"] .alliance-market-hall { --alliance-hero-image: url(
   background-image: linear-gradient(90deg, color-mix(in srgb, var(--alliance-black) 98%, transparent) 0%, color-mix(in srgb, var(--alliance-black) 91%, transparent) 34%, color-mix(in srgb, var(--alliance-black) 64%, transparent) 58%, color-mix(in srgb, var(--alliance-black) 18%, transparent) 100%), var(--alliance-hero-image) !important;
 }
 .alliance-market-hall .market-hero { background-color: var(--alliance-black) !important; }
-

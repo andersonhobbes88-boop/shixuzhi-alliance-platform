@@ -12,11 +12,11 @@ for (const theme of ["atum", "wangdi", "danfeng", "geli"]) {
   if (theme !== "atum") assert.match(css, new RegExp(`data-city-theme=\\"${theme}\\"`), `missing ${theme} token`);
   assert.match(switcher, new RegExp(`id: \\"${theme}\\"`), `missing ${theme} switch option`);
 }
-for (const asset of ["hero-atum-generated-v1.png", "hero-wangdi-generated-v1.png", "hero-danfeng-generated-v1.png", "hero-geli-generated-v1.png"]) {
+for (const asset of ["hero-atum-generated-v1.png", "hero-wangdi-generated-v1.png", "hero-danfeng-generated-v2.png", "hero-geli-generated-v5.png"]) {
   assert.ok(fs.statSync(path.join(root, "public/assets", asset)).size > 100_000, `missing hero asset ${asset}`);
 }
 assert.match(css, /hero-wangdi-generated-v1\.png/);
-assert.match(css, /hero-danfeng-generated-v1\.png/);
-assert.match(css, /hero-geli-generated-v1\.png/);
+assert.match(css, /hero-danfeng-generated-v2\.png/);
+assert.match(css, /hero-geli-generated-v5\.png/);
 assert.match(layout, /alliance:city-theme/);
 console.log("city-theme test passed");
