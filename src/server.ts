@@ -43,7 +43,7 @@ app.prepare()
       );
       // KOOK is intentionally opt-in. A missing token leaves the web server
       // healthy and exposes a safe diagnostic through /api/kook/bot-status.
-      if (process.env.KOOK_BOT_ENABLED === 'true') {
+      if (/^(1|true|yes|on)$/i.test(String(process.env.KOOK_BOT_ENABLED || ''))) {
         const started = startKookGatewayWorker();
         console.log(`> KOOK gateway worker ${started ? 'started' : 'not started'}`);
       }
@@ -54,3 +54,4 @@ app.prepare()
     console.error('Next.js app.prepare() failed:', err);
     process.exit(1);
   });
+
